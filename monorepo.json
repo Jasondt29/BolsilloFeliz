@@ -1,0 +1,20 @@
+[
+  {
+    "projectKey": "bolsillofeliz_api",
+    "projectName": "BolsilloFeliz Api"
+  },
+  {
+    "projectKey": "bolsillofeliz_application",
+    "projectName": "BolsilloFeliz Application"
+  },
+  {
+    "projectKey": "bolsillofeliz_domain",
+    "projectName": "BolsilloFeliz Domain"
+  },
+  {
+    "projectKey": "bolsillofeliz_infrastructure",
+    "projectName": "BolsilloFeliz Infrastructure"
+  }
+
+
+]
