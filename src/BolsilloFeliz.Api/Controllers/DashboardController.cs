@@ -1,20 +1,26 @@
-﻿using BolsilloFeliz.Application.DTOs;
+﻿
+using BolsilloFeliz.Api.Security;
+using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class DashboardController(DashboardService service) : ControllerBase
 {
-    // GET api/Dashboard?idUsuario=1&semanas=8
     [HttpGet]
-    public async Task<ActionResult<DashboardDto>> Get([FromQuery] int idUsuario, [FromQuery] int semanas = 8)
+    public async Task<ActionResult<DashboardDto>> Get(
+        [FromQuery] int semanas = 8)
     {
-        if (idUsuario <= 0)
-            return BadRequest(new { codigo = "USUARIO_REQUERIDO", mensaje = "Indique idUsuario." });
+        var idUsuario = User.ObtenerIdUsuario();
 
-        return Ok(await service.Obtener(idUsuario, Math.Clamp(semanas, 1, 26)));
+        return Ok(await service.Obtener(
+            idUsuario,
+            Math.Clamp(semanas, 1, 26)));
     }
 }
+

@@ -97,6 +97,8 @@
     </div>
 </div>
 
+
+
 @code {
     private DashboardDto? datos;
     private string? error;
@@ -105,17 +107,10 @@
     {
         try
         {
-            var usuarios = await Http.GetFromJsonAsync<List<UsuarioDto>>("api/usuarios") ?? new();
-            var idUsuario = usuarios.Where(x => x.Estado).OrderBy(x => x.IdUsuario)
-                                    .Select(x => x.IdUsuario).FirstOrDefault();
-            if (idUsuario == 0)
-            {
-                error = "No hay usuarios registrados.";
-                datos = new();
-                return;
-            }
+            error = null;
 
-            datos = await Http.GetFromJsonAsync<DashboardDto>($"api/dashboard?idUsuario={idUsuario}") ?? new();
+            datos = await Http.GetFromJsonAsync<DashboardDto>(
+                "api/dashboard?semanas=8") ?? new();
         }
         catch (Exception ex)
         {

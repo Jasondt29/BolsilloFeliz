@@ -1,19 +1,23 @@
+using BolsilloFeliz.Api.Security;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class DetallesDeudaController(DetallesDeudaService service) : ControllerBase
+public class DetallesDeudaController(DetallesDeudaService service, DeudasService deudasService, TransaccionesService transaccionesService) : ControllerBase
 {
-    // GET api/DetallesDeuda  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<DetallesDeudaDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<DetallesDeudaDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<DetallesDeudaDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -23,7 +27,6 @@ public class DetallesDeudaController(DetallesDeudaService service) : ControllerB
             : Ok(lista);
     }
 
-    // GET api/DetallesDeuda/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<DetallesDeudaDto>> Get(int id)
     {
@@ -34,20 +37,20 @@ public class DetallesDeudaController(DetallesDeudaService service) : ControllerB
             : Ok(dto);
     }
 
-    // POST api/DetallesDeuda
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] DetallesDeudaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdDetalleDeuda = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/DetallesDeuda/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] DetallesDeudaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe detalle de deuda con id {id}.");
 
@@ -57,7 +60,6 @@ public class DetallesDeudaController(DetallesDeudaService service) : ControllerB
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/DetallesDeuda/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -85,11 +87,18 @@ public class DetallesDeudaController(DetallesDeudaService service) : ControllerB
 
         DetallesDeudaDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(DetallesDeudaDto dto, Func<IActionResult> alExito)
     {
+        var deudaResultado = await deudasService.Buscar(dto.IdDeuda);
+        if (deudaResultado.IsFailure || deudaResultado.Value is null || deudaResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdDeuda no pertenece al usuario.");
+        var transaccionResultado = await transaccionesService.Buscar(dto.IdTransaccion);
+        if (transaccionResultado.IsFailure || transaccionResultado.Value is null || transaccionResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdTransaccion no pertenece al usuario.");
+
         try
         {
             var result = await service.Guardar(dto);
@@ -105,3 +114,4 @@ public class DetallesDeudaController(DetallesDeudaService service) : ControllerB
         }
     }
 }
+

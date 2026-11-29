@@ -1,24 +1,27 @@
-﻿using Aplicada1.Core;
+﻿using BolsilloFeliz.Api.Security;
+using Aplicada1.Core;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class TransaccionesController(TransaccionesService service) : ControllerBase
+public class TransaccionesController(TransaccionesService service, CuentasService cuentasService, CategoriasService categoriasService) : ControllerBase
 {
-    // GET api/Transacciones  (opcional: ?idUsuario=1&idCuenta=1&idCategoria=1)
+
     [HttpGet]
     public async Task<ActionResult<List<TransaccionDto>>> Get(
-        [FromQuery] int? idUsuario = null,
         [FromQuery] int? idCuenta = null,
         [FromQuery] int? idCategoria = null)
     {
+        var idUsuario = User.ObtenerIdUsuario();
         var result = await service.GetList(x =>
-            (idUsuario == null || x.IdUsuario == idUsuario)
+            (x.IdUsuario == idUsuario)
             && (idCuenta == null || x.IdCuenta == idCuenta)
             && (idCategoria == null || x.IdCategoria == idCategoria));
 
@@ -30,7 +33,6 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
             : Ok(lista);
     }
 
-    // GET api/Transacciones/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TransaccionDto>> Get(int id)
     {
@@ -41,20 +43,20 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
             : Ok(dto);
     }
 
-    // POST api/Transacciones
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] TransaccionDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdTransaccion = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Transacciones/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] TransaccionDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe transacción con id {id}.");
 
@@ -64,7 +66,6 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Transacciones/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -95,11 +96,24 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
 
         TransaccionDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(TransaccionDto dto, Func<IActionResult> alExito)
     {
+        if (dto.IdCuenta is int cuentaResultadoId)
+        {
+            var cuentaResultado = await cuentasService.Buscar(cuentaResultadoId);
+            if (cuentaResultado.IsFailure || cuentaResultado.Value is null || cuentaResultado.Value.IdUsuario != dto.IdUsuario)
+                return BadRequest("El registro relacionado IdCuenta no pertenece al usuario.");
+        }
+        if (dto.IdCategoria is int categoriaResultadoId)
+        {
+            var categoriaResultado = await categoriasService.Buscar(categoriaResultadoId);
+            if (categoriaResultado.IsFailure || categoriaResultado.Value is null || categoriaResultado.Value.IdUsuario != dto.IdUsuario)
+                return BadRequest("El registro relacionado IdCategoria no pertenece al usuario.");
+        }
+
         try
         {
             var result = await service.Guardar(dto);
@@ -118,7 +132,6 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };
@@ -130,3 +143,5 @@ public class TransaccionesController(TransaccionesService service) : ControllerB
         };
     }
 }
+
+

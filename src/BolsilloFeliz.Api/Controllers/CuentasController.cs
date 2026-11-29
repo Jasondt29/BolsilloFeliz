@@ -1,20 +1,26 @@
-﻿using Aplicada1.Core;
+﻿
+using Aplicada1.Core;
+using BolsilloFeliz.Api.Security;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class CuentasController(CuentasService service) : ControllerBase
 {
-    // GET api/Cuentas  (opcional: ?idUsuario=1)
     [HttpGet]
-    public async Task<ActionResult<List<CuentaDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<CuentaDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+
+        var result = await service.GetList(
+            x => x.IdUsuario == idUsuario);
 
         List<CuentaDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -24,7 +30,6 @@ public class CuentasController(CuentasService service) : ControllerBase
             : Ok(lista);
     }
 
-    // GET api/Cuentas/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<CuentaDto>> Get(int id)
     {
@@ -35,17 +40,17 @@ public class CuentasController(CuentasService service) : ControllerBase
             : Ok(dto);
     }
 
-    // POST api/Cuentas
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] CuentaDto dto)
     {
-        dto.IdCuenta = 0; // siempre es un registro nuevo
+        dto.IdCuenta = 0;
+        dto.IdUsuario = User.ObtenerIdUsuario();
 
         return await GuardarAsync(dto,
-            () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
+            () => StatusCode(StatusCodes.Status201Created,
+                new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Cuentas/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] CuentaDto dto)
     {
@@ -53,12 +58,15 @@ public class CuentasController(CuentasService service) : ControllerBase
             return NotFound($"No existe cuenta con id {id}.");
 
         dto.IdCuenta = id;
+        dto.IdUsuario = User.ObtenerIdUsuario();
 
         return await GuardarAsync(dto,
-            () => Ok(new { mensaje = "Registro actualizado correctamente." }));
+            () => Ok(new
+            {
+                mensaje = "Registro actualizado correctamente."
+            }));
     }
 
-    // DELETE api/Cuentas/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -75,11 +83,14 @@ public class CuentasController(CuentasService service) : ControllerBase
             var eliminado = false;
             result.OnSuccess(() => eliminado = true);
 
-            return eliminado ? NoContent() : Problem("No se pudo eliminar el registro.");
+            return eliminado
+                ? NoContent()
+                : Problem("No se pudo eliminar el registro.");
         }
         catch (DbUpdateException)
         {
-            return Conflict("No se puede eliminar: el registro tiene datos relacionados.");
+            return Conflict(
+                "No se puede eliminar: el registro tiene datos relacionados.");
         }
     }
 
@@ -89,10 +100,19 @@ public class CuentasController(CuentasService service) : ControllerBase
 
         CuentaDto? dto = null;
         result.OnSuccess(d => dto = d);
+
+        if (dto is null ||
+            dto.IdUsuario != User.ObtenerIdUsuario())
+        {
+            return null;
+        }
+
         return dto;
     }
 
-    private async Task<IActionResult> GuardarAsync(CuentaDto dto, Func<IActionResult> alExito)
+    private async Task<IActionResult> GuardarAsync(
+        CuentaDto dto,
+        Func<IActionResult> alExito)
     {
         try
         {
@@ -104,18 +124,24 @@ public class CuentasController(CuentasService service) : ControllerBase
             var guardado = false;
             result.OnSuccess(() => guardado = true);
 
-            return guardado ? alExito() : Problem("No se pudo guardar el registro.");
+            return guardado
+                ? alExito()
+                : Problem("No se pudo guardar el registro.");
         }
         catch (DbUpdateException)
         {
-            return BadRequest("No se pudo guardar: revise las llaves foráneas, los valores permitidos o que no haya duplicados.");
+            return BadRequest(
+                "No se pudo guardar: revise las llaves foráneas, los valores permitidos o que no haya duplicados.");
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
-        var cuerpo = new { codigo = error.Code, mensaje = error.Description };
+        var cuerpo = new
+        {
+            codigo = error.Code,
+            mensaje = error.Description
+        };
 
         return error.Code switch
         {
@@ -124,3 +150,8 @@ public class CuentasController(CuentasService service) : ControllerBase
         };
     }
 }
+
+
+
+
+

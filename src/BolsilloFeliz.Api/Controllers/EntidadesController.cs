@@ -1,19 +1,23 @@
+using BolsilloFeliz.Api.Security;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class EntidadesController(EntidadesService service) : ControllerBase
 {
-    // GET api/Entidades  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<EntidadDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<EntidadDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<EntidadDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -23,7 +27,6 @@ public class EntidadesController(EntidadesService service) : ControllerBase
             : Ok(lista);
     }
 
-    // GET api/Entidades/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<EntidadDto>> Get(int id)
     {
@@ -34,20 +37,20 @@ public class EntidadesController(EntidadesService service) : ControllerBase
             : Ok(dto);
     }
 
-    // POST api/Entidades
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] EntidadDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdEntidad = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Entidades/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] EntidadDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe entidad con id {id}.");
 
@@ -57,7 +60,6 @@ public class EntidadesController(EntidadesService service) : ControllerBase
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Entidades/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -85,7 +87,7 @@ public class EntidadesController(EntidadesService service) : ControllerBase
 
         EntidadDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(EntidadDto dto, Func<IActionResult> alExito)
@@ -105,3 +107,4 @@ public class EntidadesController(EntidadesService service) : ControllerBase
         }
     }
 }
+
