@@ -1,0 +1,238 @@
+@page "/entidades"
+@rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false))
+@inject HttpClient Http
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IJSRuntime JS
+
+<PageTitle>Entidades</PageTitle>
+
+
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-success" style="max-width:1100px;" role="alert">@mensaje</div>
+}
+@if (!string.IsNullOrEmpty(error) && !abierto)
+{
+    <div class="alert alert-danger" style="max-width:1100px;" role="alert">@error</div>
+}
+
+<div class="border bg-white d-flex flex-column w-100" style="max-width:1100px; height:70vh; border-radius:1.25rem; overflow:hidden;">
+    <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+        <h1 class="h4 m-0">Entidades</h1>
+        <button type="button" class="btn btn-primary" @onclick="Nueva">Crear</button>
+    </div>
+
+    <div class="px-3" style="flex:1; overflow-y:auto;">
+        @if (lista is null)
+        {
+            <p class="text-center text-muted my-4">Cargando...</p>
+        }
+        else if (lista.Count == 0)
+        {
+            <p class="text-center text-muted my-4">Aún no hay registros.</p>
+        }
+        else
+        {
+            @foreach (var x in lista)
+            {
+                <div class="d-flex align-items-center gap-3 px-2 py-3 border-bottom">
+                    <div style="flex:1; min-width:0;">
+                        <div class="fw-semibold text-truncate">@x.Nombre</div>
+                        <div class="text-muted small text-truncate">@x.TipoEntidad@(string.IsNullOrWhiteSpace(x.Telefono) ? "" : ", " + x.Telefono)@(string.IsNullOrWhiteSpace(x.Email) ? "" : ", " + x.Email)</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Editar(x)">Editar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => Eliminar(x)">Eliminar</button>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (abierto)
+{
+    <div class="modal-backdrop fade show"></div>
+    <div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <EditForm Model="item" OnValidSubmit="Guardar">
+                    <DataAnnotationsValidator />
+                    <div class="modal-header">
+                        <h5 class="modal-title">@(EsNuevo ? "Nueva entidad" : "Editar entidad")</h5>
+                        <button type="button" class="btn-close" aria-label="Cerrar" @onclick="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        @if (!string.IsNullOrEmpty(error))
+                        {
+                            <div class="alert alert-danger" role="alert">@error</div>
+                        }
+                        <ValidationSummary />
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Nombre</label>
+                                <InputText class="form-control" @bind-Value="item.Nombre" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Tipo</label>
+                                <InputSelect class="form-select" @bind-Value="item.TipoEntidad">
+                                    @foreach (var t in tipos)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Identificación</label>
+                                <InputText class="form-control" @bind-Value="item.Identificacion" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Teléfono</label>
+                                <InputText class="form-control" @bind-Value="item.Telefono" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Email</label>
+                                <InputText class="form-control" @bind-Value="item.Email" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Dirección</label>
+                                <InputText class="form-control" @bind-Value="item.Direccion" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" @onclick="Cerrar">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" disabled="@cargando">Guardar</button>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private int idUsuario;
+    private bool abierto;
+    private bool cargando;
+    private string? mensaje;
+    private string? error;
+
+    private static readonly string[] tipos = { "Persona", "Banco", "Empresa", "Cooperativa", "Otro" };
+
+    private List<EntidadDto>? lista;
+    private EntidadDto item = new();
+
+    private bool EsNuevo => item.IdEntidad == 0;
+    private int IdItem => item.IdEntidad;
+    private static int IdDe(EntidadDto x) => x.IdEntidad;
+    private static string Descripcion(EntidadDto x) => $"la entidad {x.Nombre}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var estadoAutenticacion = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var idUsuarioClaim = estadoAutenticacion.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (!int.TryParse(idUsuarioClaim, out idUsuario) || idUsuario <= 0)
+            {
+                error = "No se pudo identificar al usuario autenticado. Inicie sesión nuevamente.";
+                return;
+            }
+
+            await Cargar();
+        }
+        catch (Exception ex)
+        {
+            error = $"Error al cargar: {ex.Message}";
+        }
+        finally
+        {
+            lista ??= new();
+        }
+    }
+
+    private async Task Cargar() =>
+        lista = await Http.GetFromJsonAsync<List<EntidadDto>>($"api/entidades?idUsuario={idUsuario}") ?? new();
+
+    private void Nueva()
+    {
+        item = new() { IdUsuario = idUsuario };
+        mensaje = null; error = null; abierto = true;
+    }
+
+    private void Editar(EntidadDto x)
+    {
+        item = new()
+        {
+            IdEntidad = x.IdEntidad, IdUsuario = x.IdUsuario, Nombre = x.Nombre,
+            TipoEntidad = x.TipoEntidad, Identificacion = x.Identificacion,
+            Telefono = x.Telefono, Email = x.Email, Direccion = x.Direccion
+        };
+        mensaje = null; error = null; abierto = true;
+    }
+
+    private void Cerrar()
+    {
+        abierto = false;
+        error = null;
+    }
+
+    private async Task Guardar()
+    {
+        error = null;
+        cargando = true;
+        try
+        {
+            var nuevo = EsNuevo;
+            var respuesta = nuevo
+                ? await Http.PostAsJsonAsync("api/entidades", item)
+                : await Http.PutAsJsonAsync($"api/entidades/{IdItem}", item);
+
+            if (respuesta.IsSuccessStatusCode)
+            {
+                abierto = false;
+                mensaje = nuevo ? "Entidad creada correctamente." : "Entidad actualizada correctamente.";
+                await Cargar();
+            }
+            else
+            {
+                error = await ApiErrores.LeerAsync(respuesta);
+            }
+        }
+        catch (Exception ex)
+        {
+            error = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+
+    private async Task Eliminar(EntidadDto x)
+    {
+        mensaje = null;
+        error = null;
+
+        if (!await JS.InvokeAsync<bool>("confirm", $"¿Eliminar {Descripcion(x)}?"))
+            return;
+
+        try
+        {
+            var respuesta = await Http.DeleteAsync($"api/entidades/{IdDe(x)}");
+            if (respuesta.IsSuccessStatusCode)
+            {
+                mensaje = "Entidad eliminada correctamente.";
+                await Cargar();
+            }
+            else
+            {
+                error = await ApiErrores.LeerAsync(respuesta);
+            }
+        }
+        catch (Exception ex)
+        {
+            error = $"Error: {ex.Message}";
+        }
+    }
+}
