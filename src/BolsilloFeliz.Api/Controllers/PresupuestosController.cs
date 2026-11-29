@@ -1,20 +1,24 @@
-﻿using Aplicada1.Core;
+﻿using BolsilloFeliz.Api.Security;
+using Aplicada1.Core;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class PresupuestosController(PresupuestosService service) : ControllerBase
+public class PresupuestosController(PresupuestosService service, CategoriasService categoriasService, CuentasService cuentasService) : ControllerBase
 {
-    // GET api/Presupuestos  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<PresupuestoDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<PresupuestoDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<PresupuestoDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -24,7 +28,6 @@ public class PresupuestosController(PresupuestosService service) : ControllerBas
             : Ok(lista);
     }
 
-    // GET api/Presupuestos/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PresupuestoDto>> Get(int id)
     {
@@ -35,20 +38,20 @@ public class PresupuestosController(PresupuestosService service) : ControllerBas
             : Ok(dto);
     }
 
-    // POST api/Presupuestos
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] PresupuestoDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdPresupuesto = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Presupuestos/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] PresupuestoDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe presupuesto con id {id}.");
 
@@ -58,7 +61,6 @@ public class PresupuestosController(PresupuestosService service) : ControllerBas
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Presupuestos/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -89,11 +91,21 @@ public class PresupuestosController(PresupuestosService service) : ControllerBas
 
         PresupuestoDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(PresupuestoDto dto, Func<IActionResult> alExito)
     {
+        var categoriaResultado = await categoriasService.Buscar(dto.IdCategoria);
+        if (categoriaResultado.IsFailure || categoriaResultado.Value is null || categoriaResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdCategoria no pertenece al usuario.");
+        if (dto.IdCuenta is int cuentaResultadoId)
+        {
+            var cuentaResultado = await cuentasService.Buscar(cuentaResultadoId);
+            if (cuentaResultado.IsFailure || cuentaResultado.Value is null || cuentaResultado.Value.IdUsuario != dto.IdUsuario)
+                return BadRequest("El registro relacionado IdCuenta no pertenece al usuario.");
+        }
+
         try
         {
             var result = await service.Guardar(dto);
@@ -112,7 +124,6 @@ public class PresupuestosController(PresupuestosService service) : ControllerBas
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };

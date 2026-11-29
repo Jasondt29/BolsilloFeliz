@@ -1,6 +1,7 @@
 @page "/deudas"
 @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false))
 @inject HttpClient Http
+@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject IJSRuntime JS
 
 <PageTitle>Deudas</PageTitle>
@@ -294,13 +295,12 @@ else
         cargandoLista = true;
         try
         {
-            var usuarios = await Http.GetFromJsonAsync<List<UsuarioDto>>("api/usuarios") ?? new();
-            idUsuario = usuarios.Where(x => x.Estado).OrderBy(x => x.IdUsuario)
-                                .Select(x => x.IdUsuario).FirstOrDefault();
+            var estadoAutenticacion = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var idUsuarioClaim = estadoAutenticacion.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (idUsuario == 0)
+            if (!int.TryParse(idUsuarioClaim, out idUsuario) || idUsuario <= 0)
             {
-                error = "No hay usuarios registrados. Cree uno primero en Registrar usuario.";
+                error = "No se pudo identificar al usuario autenticado. Inicie sesión nuevamente.";
                 return;
             }
 

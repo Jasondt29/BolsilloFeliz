@@ -2,41 +2,49 @@
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using BolsilloFeliz.Api.Security;
+
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class UsuariosController(UsuariosService service) : ControllerBase
+public class UsuariosController(
+    UsuariosService service,
+    JwtTokenService jwtTokenService
+) : ControllerBase
 {
-    // GET api/usuarios
+
     [HttpGet]
     public async Task<IActionResult> ObtenerTodos()
     {
-        var resultado = await service.GetList(u => true);
+        var idUsuario = User.ObtenerIdUsuario();
+        var resultado = await service.GetList(u => u.IdUsuario == idUsuario);
         return resultado.IsFailure ? Falla(resultado.Error) : Ok(resultado.Value);
     }
 
-    // GET api/usuarios/5
     [HttpGet("{id:int}")]
     public async Task<IActionResult> ObtenerPorId(int id)
     {
+        if (id != User.ObtenerIdUsuario()) return NotFound();
         var resultado = await service.Buscar(id);
 
         if (resultado.IsFailure) return Falla(resultado.Error);
         return resultado.Value is null ? NotFound() : Ok(resultado.Value);
     }
 
-    // POST api/usuarios
+    [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> Crear(UsuarioDto dto)
     {
-        dto.IdUsuario = 0; // siempre es un registro nuevo
+        dto.IdUsuario = 0;
+        dto.Estado = true; // siempre es un registro nuevo
 
         var resultado = await service.Guardar(dto);
         if (resultado.IsFailure) return Falla(resultado.Error);
 
-        // Se busca por email para devolver el usuario creado con su Id
         var email = dto.Email.Trim().ToLowerInvariant();
         var creado = await service.GetList(u => u.Email == email);
 
@@ -46,10 +54,10 @@ public class UsuariosController(UsuariosService service) : ControllerBase
             : CreatedAtAction(nameof(ObtenerPorId), new { id = usuario.IdUsuario }, usuario);
     }
 
-    // PUT api/usuarios/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Actualizar(int id, UsuarioDto dto)
     {
+        if (id != User.ObtenerIdUsuario()) return NotFound();
         var existente = await service.Buscar(id);
         if (existente.IsFailure) return Falla(existente.Error);
         if (existente.Value is null) return NotFound();
@@ -62,18 +70,18 @@ public class UsuariosController(UsuariosService service) : ControllerBase
         return Ok((await service.Buscar(id)).Value);
     }
 
-    // PUT api/usuarios/5/password
     [HttpPut("{id:int}/password")]
     public async Task<IActionResult> CambiarPassword(int id, CambiarPasswordDto dto)
     {
+        if (id != User.ObtenerIdUsuario()) return NotFound();
         var resultado = await service.CambiarPassword(id, dto);
         return resultado.IsFailure ? Falla(resultado.Error) : NoContent();
     }
 
-    // DELETE api/usuarios/5  (desactivación lógica)
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Desactivar(int id)
     {
+        if (id != User.ObtenerIdUsuario()) return NotFound();
         var existente = await service.Buscar(id);
         if (existente.IsFailure) return Falla(existente.Error);
         if (existente.Value is null) return NotFound();
@@ -82,7 +90,6 @@ public class UsuariosController(UsuariosService service) : ControllerBase
         return resultado.IsFailure ? Falla(resultado.Error) : NoContent();
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };
@@ -96,15 +103,32 @@ public class UsuariosController(UsuariosService service) : ControllerBase
         };
     }
 
-    // POST api/usuarios/login
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<IActionResult> IniciarSesion(LoginDto dto)
     {
         var resultado = await service.IniciarSesion(dto);
-        if (resultado.IsFailure) return Falla(resultado.Error);
 
-        return resultado.Value is null
-            ? Unauthorized(new { codigo = "CREDENCIALES_INVALIDAS", mensaje = "Email o contraseña incorrectos." })
-            : Ok(resultado.Value);
+        if (resultado.IsFailure)
+            return Falla(resultado.Error);
+
+        if (resultado.Value is null)
+        {
+            return Unauthorized(new
+            {
+                codigo = "CREDENCIALES_INVALIDAS",
+                mensaje = "Email o contraseña incorrectos."
+            });
+        }
+
+        var usuario = resultado.Value;
+
+        var token = jwtTokenService.GenerarToken(usuario);
+
+        return Ok(new
+        {
+            Token = token,
+            Usuario = usuario
+        });
     }
 }

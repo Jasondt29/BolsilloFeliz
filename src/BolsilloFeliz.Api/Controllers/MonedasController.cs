@@ -2,14 +2,16 @@
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class MonedasController(MonedasService service) : ControllerBase
 {
-    // GET api/Monedas
+
     [HttpGet]
     public async Task<ActionResult<List<MonedaDto>>> Get()
     {
@@ -23,7 +25,6 @@ public class MonedasController(MonedasService service) : ControllerBase
             : Ok(lista);
     }
 
-    // GET api/Monedas/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<MonedaDto>> Get(int id)
     {
@@ -34,7 +35,7 @@ public class MonedasController(MonedasService service) : ControllerBase
             : Ok(dto);
     }
 
-    // POST api/Monedas
+    [Authorize(Roles = "1")]
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] MonedaDto dto)
     {
@@ -44,7 +45,7 @@ public class MonedasController(MonedasService service) : ControllerBase
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Monedas/5
+    [Authorize(Roles = "1")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] MonedaDto dto)
     {
@@ -57,7 +58,7 @@ public class MonedasController(MonedasService service) : ControllerBase
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Monedas/5
+    [Authorize(Roles = "1")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

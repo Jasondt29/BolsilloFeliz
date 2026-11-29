@@ -1,20 +1,24 @@
-﻿using Aplicada1.Core;
+﻿using BolsilloFeliz.Api.Security;
+using Aplicada1.Core;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class TransferenciasController(TransferenciasService service) : ControllerBase
+public class TransferenciasController(TransferenciasService service, CuentasService cuentasService, TransaccionesService transaccionesService) : ControllerBase
 {
-    // GET api/Transferencias  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<TransferenciaDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<TransferenciaDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<TransferenciaDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -24,12 +28,11 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             : Ok(lista);
     }
 
-    // ---- Transferencia + transacción (atómico) ----
 
-    // GET api/Transferencias/detalle?idUsuario=1
     [HttpGet("detalle")]
-    public async Task<ActionResult<List<TransferenciaCompletaDto>>> GetDetalle([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<TransferenciaCompletaDto>>> GetDetalle()
     {
+        var idUsuario = User.ObtenerIdUsuario();
         var result = await service.ListarCompletas(idUsuario);
 
         List<TransferenciaCompletaDto>? lista = null;
@@ -40,10 +43,10 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             : Ok(lista);
     }
 
-    // POST api/Transferencias/detalle
     [HttpPost("detalle")]
     public async Task<IActionResult> PostDetalle([FromBody] TransferenciaCompletaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdTransferencia = 0;
         dto.IdTransaccion = 0;
 
@@ -51,10 +54,10 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Transferencias/detalle/5
     [HttpPut("detalle/{id:int}")]
     public async Task<IActionResult> PutDetalle(int id, [FromBody] TransferenciaCompletaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe transferencia con id {id}.");
 
@@ -64,7 +67,6 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Transferencias/detalle/5  (borra la transferencia y su transacción)
     [HttpDelete("detalle/{id:int}")]
     public async Task<IActionResult> DeleteDetalle(int id)
     {
@@ -81,6 +83,13 @@ public class TransferenciasController(TransferenciasService service) : Controlle
 
     private async Task<IActionResult> GuardarCompletaAsync(TransferenciaCompletaDto dto, Func<IActionResult> alExito)
     {
+        var cuentaOrigenResultado = await cuentasService.Buscar(dto.IdCuentaOrigen);
+        if (cuentaOrigenResultado.IsFailure || cuentaOrigenResultado.Value is null || cuentaOrigenResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdCuentaOrigen no pertenece al usuario.");
+        var cuentaDestinoResultado = await cuentasService.Buscar(dto.IdCuentaDestino);
+        if (cuentaDestinoResultado.IsFailure || cuentaDestinoResultado.Value is null || cuentaDestinoResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdCuentaDestino no pertenece al usuario.");
+
         try
         {
             var result = await service.GuardarCompleta(dto);
@@ -99,7 +108,6 @@ public class TransferenciasController(TransferenciasService service) : Controlle
         }
     }
 
-    // GET api/Transferencias/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TransferenciaDto>> Get(int id)
     {
@@ -110,20 +118,20 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             : Ok(dto);
     }
 
-    // POST api/Transferencias
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] TransferenciaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdTransferencia = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Transferencias/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] TransferenciaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe transferencia con id {id}.");
 
@@ -133,7 +141,6 @@ public class TransferenciasController(TransferenciasService service) : Controlle
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Transferencias/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -164,11 +171,21 @@ public class TransferenciasController(TransferenciasService service) : Controlle
 
         TransferenciaDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(TransferenciaDto dto, Func<IActionResult> alExito)
     {
+        var cuentaOrigenResultado = await cuentasService.Buscar(dto.IdCuentaOrigen);
+        if (cuentaOrigenResultado.IsFailure || cuentaOrigenResultado.Value is null || cuentaOrigenResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdCuentaOrigen no pertenece al usuario.");
+        var cuentaDestinoResultado = await cuentasService.Buscar(dto.IdCuentaDestino);
+        if (cuentaDestinoResultado.IsFailure || cuentaDestinoResultado.Value is null || cuentaDestinoResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdCuentaDestino no pertenece al usuario.");
+        var transaccionResultado = await transaccionesService.Buscar(dto.IdTransaccion);
+        if (transaccionResultado.IsFailure || transaccionResultado.Value is null || transaccionResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdTransaccion no pertenece al usuario.");
+
         try
         {
             var result = await service.Guardar(dto);
@@ -187,7 +204,6 @@ public class TransferenciasController(TransferenciasService service) : Controlle
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };
@@ -195,3 +211,4 @@ public class TransferenciasController(TransferenciasService service) : Controlle
         return BadRequest(cuerpo);
     }
 }
+

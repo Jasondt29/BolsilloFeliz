@@ -4,6 +4,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using BlazorClient.Client.BlazorDTOS;
+using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,22 +13,47 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         o.LoginPath = "/pagina_autenticacion";
         o.ExpireTimeSpan = TimeSpan.FromHours(8);
+        o.SlidingExpiration = false;
     });
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 
+
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents()
-    .AddAuthenticationStateSerialization();   // para que las páginas WASM conozcan al usuario
+    .AddAuthenticationStateSerialization(options =>
+    {
+        options.SerializeAllClaims = true;
+    });
 
 
 var apiUrl = builder.Configuration["ApiUrl"]
     ?? throw new InvalidOperationException(
         "No se encontró la configuración ApiUrl.");
 
-builder.Services.AddScoped(sp => new HttpClient
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddScoped(sp =>
 {
-    BaseAddress = new Uri(apiUrl)
+    var httpContextAccessor =
+        sp.GetRequiredService<IHttpContextAccessor>();
+
+    var token = httpContextAccessor.HttpContext?
+        .User.FindFirst("access_token")?.Value;
+
+    var http = new HttpClient
+    {
+        BaseAddress = new Uri(apiUrl)
+    };
+
+    if (!string.IsNullOrWhiteSpace(token))
+    {
+        http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+    }
+
+    return http;
 });
 
 var app = builder.Build();
@@ -92,34 +118,43 @@ app.MapPost("/login", async (
                 "/pagina_autenticacion?error=api");
         }
 
-        var usuario = await respuesta.Content
-            .ReadFromJsonAsync<UsuarioDto>();
+            var login = await respuesta.Content
+          .ReadFromJsonAsync<LoginRespuestaDto>();
 
-        if (usuario is null || usuario.IdUsuario <= 0)
-        {
-            return Results.Redirect(
-                "/pagina_autenticacion?error=respuesta");
-        }
+            if (login?.Usuario is null ||
+                login.Usuario.IdUsuario <= 0 ||
+                string.IsNullOrWhiteSpace(login.Token))
+            {
+                return Results.Redirect(
+                    "/pagina_autenticacion?error=respuesta");
+            }
 
-        var claims = new List<Claim>
-        {
-            new Claim(
-                ClaimTypes.NameIdentifier,
-                usuario.IdUsuario.ToString()),
+            var usuario = login.Usuario;
 
-            new Claim(
-                ClaimTypes.Name,
-                $"{usuario.Nombres} {usuario.Apellidos}"),
+            var claims = new List<Claim>
+    {
+        new Claim(
+            ClaimTypes.NameIdentifier,
+            usuario.IdUsuario.ToString()),
 
-            new Claim(
-                ClaimTypes.Email,
-                usuario.Email),
+        new Claim(
+            ClaimTypes.Name,
+            $"{usuario.Nombres} {usuario.Apellidos}"),
 
-            new Claim(
-                ClaimTypes.Role,
-                usuario.IdRol.ToString())
-        };
+        new Claim(
+            ClaimTypes.Email,
+            usuario.Email),
 
+        new Claim(
+            ClaimTypes.Role,
+            usuario.IdRol.ToString()),
+
+        new Claim(
+            "access_token",
+            login.Token)
+    };
+
+        
         var identidad = new ClaimsIdentity(
             claims,
             CookieAuthenticationDefaults.AuthenticationScheme);

@@ -3,14 +3,16 @@ using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class RolesController(RolesService service) : ControllerBase
 {
-    // GET api/Roles
+
     [HttpGet]
     public async Task<ActionResult<List<RolDto>>> Get()
     {
@@ -24,7 +26,6 @@ public class RolesController(RolesService service) : ControllerBase
             : Ok(lista);
     }
 
-    // GET api/Roles/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RolDto>> Get(int id)
     {
@@ -35,7 +36,7 @@ public class RolesController(RolesService service) : ControllerBase
             : Ok(dto);
     }
 
-    // POST api/Roles
+    [Authorize(Roles = "1")]
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] RolDto dto)
     {
@@ -45,7 +46,7 @@ public class RolesController(RolesService service) : ControllerBase
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Roles/5
+    [Authorize(Roles = "1")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] RolDto dto)
     {
@@ -58,7 +59,7 @@ public class RolesController(RolesService service) : ControllerBase
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Roles/5
+    [Authorize(Roles = "1")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -112,7 +113,6 @@ public class RolesController(RolesService service) : ControllerBase
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };

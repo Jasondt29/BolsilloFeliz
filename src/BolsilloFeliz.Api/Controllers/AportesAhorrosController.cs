@@ -1,19 +1,23 @@
+using BolsilloFeliz.Api.Security;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
-public class AportesAhorrosController(AportesAhorrosService service) : ControllerBase
+public class AportesAhorrosController(AportesAhorrosService service, MetasAhorrosService metasAhorrosService, CuentasService cuentasService) : ControllerBase
 {
-    // GET api/AportesAhorros  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<AporteAhorroDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<AporteAhorroDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<AporteAhorroDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -23,7 +27,6 @@ public class AportesAhorrosController(AportesAhorrosService service) : Controlle
             : Ok(lista);
     }
 
-    // GET api/AportesAhorros/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<AporteAhorroDto>> Get(int id)
     {
@@ -34,20 +37,20 @@ public class AportesAhorrosController(AportesAhorrosService service) : Controlle
             : Ok(dto);
     }
 
-    // POST api/AportesAhorros
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] AporteAhorroDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdAporteAhorro = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/AportesAhorros/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] AporteAhorroDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe aporte de ahorro con id {id}.");
 
@@ -57,7 +60,6 @@ public class AportesAhorrosController(AportesAhorrosService service) : Controlle
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/AportesAhorros/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -85,11 +87,21 @@ public class AportesAhorrosController(AportesAhorrosService service) : Controlle
 
         AporteAhorroDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(AporteAhorroDto dto, Func<IActionResult> alExito)
     {
+        var metaAhorroResultado = await metasAhorrosService.Buscar(dto.IdMetaAhorro);
+        if (metaAhorroResultado.IsFailure || metaAhorroResultado.Value is null || metaAhorroResultado.Value.IdUsuario != dto.IdUsuario)
+            return BadRequest("El registro relacionado IdMetaAhorro no pertenece al usuario.");
+        if (dto.IdCuenta is int cuentaResultadoId)
+        {
+            var cuentaResultado = await cuentasService.Buscar(cuentaResultadoId);
+            if (cuentaResultado.IsFailure || cuentaResultado.Value is null || cuentaResultado.Value.IdUsuario != dto.IdUsuario)
+                return BadRequest("El registro relacionado IdCuenta no pertenece al usuario.");
+        }
+
         try
         {
             var result = await service.Guardar(dto);
@@ -105,3 +117,7 @@ public class AportesAhorrosController(AportesAhorrosService service) : Controlle
         }
     }
 }
+
+
+
+

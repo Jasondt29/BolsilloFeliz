@@ -1,20 +1,24 @@
-﻿using Aplicada1.Core;
+﻿using BolsilloFeliz.Api.Security;
+using Aplicada1.Core;
 using BolsilloFeliz.Application.DTOs;
 using BolsilloFeliz.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BolsilloFeliz.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class CategoriasController(CategoriasService service) : ControllerBase
 {
-    // GET api/Categorias  (opcional: ?idUsuario=1)
+
     [HttpGet]
-    public async Task<ActionResult<List<CategoriaDto>>> Get([FromQuery] int? idUsuario = null)
+    public async Task<ActionResult<List<CategoriaDto>>> Get()
     {
-        var result = await service.GetList(x => idUsuario == null || x.IdUsuario == idUsuario);
+        var idUsuario = User.ObtenerIdUsuario();
+        var result = await service.GetList(x => x.IdUsuario == idUsuario);
 
         List<CategoriaDto>? lista = null;
         result.OnSuccess(l => lista = l);
@@ -24,7 +28,6 @@ public class CategoriasController(CategoriasService service) : ControllerBase
             : Ok(lista);
     }
 
-    // GET api/Categorias/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<CategoriaDto>> Get(int id)
     {
@@ -35,20 +38,20 @@ public class CategoriasController(CategoriasService service) : ControllerBase
             : Ok(dto);
     }
 
-    // POST api/Categorias
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] CategoriaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         dto.IdCategoria = 0; // siempre es un registro nuevo
 
         return await GuardarAsync(dto,
             () => StatusCode(StatusCodes.Status201Created, new { mensaje = "Registro creado correctamente." }));
     }
 
-    // PUT api/Categorias/5
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Put(int id, [FromBody] CategoriaDto dto)
     {
+        dto.IdUsuario = User.ObtenerIdUsuario();
         if (await ObtenerAsync(id) is null)
             return NotFound($"No existe categoría con id {id}.");
 
@@ -58,7 +61,6 @@ public class CategoriasController(CategoriasService service) : ControllerBase
             () => Ok(new { mensaje = "Registro actualizado correctamente." }));
     }
 
-    // DELETE api/Categorias/5
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
@@ -89,7 +91,7 @@ public class CategoriasController(CategoriasService service) : ControllerBase
 
         CategoriaDto? dto = null;
         result.OnSuccess(d => dto = d);
-        return dto;
+        return dto is not null && dto.IdUsuario == User.ObtenerIdUsuario() ? dto : null;
     }
 
     private async Task<IActionResult> GuardarAsync(CategoriaDto dto, Func<IActionResult> alExito)
@@ -112,7 +114,6 @@ public class CategoriasController(CategoriasService service) : ControllerBase
         }
     }
 
-    // Convierte el Error del Result en la respuesta HTTP adecuada
     private IActionResult Falla(Error error)
     {
         var cuerpo = new { codigo = error.Code, mensaje = error.Description };
@@ -124,3 +125,4 @@ public class CategoriasController(CategoriasService service) : ControllerBase
         };
     }
 }
+
