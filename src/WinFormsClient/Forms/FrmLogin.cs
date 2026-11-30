@@ -27,11 +27,6 @@ namespace WinFormsClient.Forms
 
         private void picMostrar_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void picMostrar_Click(object sender, EventArgs e)
-        {
             txtContrasena.UseSystemPasswordChar =
                 !txtContrasena.UseSystemPasswordChar;
 

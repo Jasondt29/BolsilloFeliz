@@ -170,7 +170,7 @@
             // picLogo
             // 
             picLogo.BackColor = Color.Transparent;
-            picLogo.Image = Properties.Resources.logo_bolsillofeliz;
+            picLogo.Image = Properties.Resources.Logo;
             picLogo.Location = new Point(85, 20);
             picLogo.Name = "picLogo";
             picLogo.Size = new Size(275, 85);
