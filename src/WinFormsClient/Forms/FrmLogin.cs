@@ -13,6 +13,15 @@ namespace WinFormsClient.Forms
         public FrmLogin()
         {
             InitializeComponent();
+
+            Estilos.Redondear(pnlLogin, 10);
+            Estilos.Redondear(btnIniciarSesion, 5);
+            Estilos.Redondear(pnlCorreo, 4);
+            Estilos.Redondear(pnlContrasena, 4);
+        }
+        public FrmLogin()
+        {
+            InitializeComponent();
         }
 
         private void lblCorreo_Click(object sender, EventArgs e)

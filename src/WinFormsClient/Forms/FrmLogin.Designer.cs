@@ -28,29 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLogin));
             lblTitulo = new Label();
             lblCorreo = new Label();
             lblContrasena = new Label();
             pnlLogin = new Panel();
             lnkRegistro = new LinkLabel();
             lblSinCuenta = new Label();
+            btnIniciarSesion = new Button();
+            chkRecordarme = new CheckBox();
+            pnlContrasena = new Panel();
+            picCandado = new PictureBox();
+            picMostrar = new PictureBox();
             txtContrasena = new TextBox();
             pnlCorreo = new Panel();
             picCorreo = new PictureBox();
             txtCorreo = new TextBox();
             picLogo = new PictureBox();
-            pnlContrasena = new Panel();
-            picCandado = new PictureBox();
-            picMostrar = new PictureBox();
-            chkRecordarme = new CheckBox();
-            btnIniciarSesion = new Button();
             pnlLogin.SuspendLayout();
-            pnlCorreo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)picCorreo).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             pnlContrasena.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picCandado).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picMostrar).BeginInit();
+            pnlCorreo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picCorreo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
             // 
             // lblTitulo
@@ -125,6 +126,64 @@
             lblSinCuenta.TabIndex = 5;
             lblSinCuenta.Text = "¿No tienes una cuenta?";
             // 
+            // btnIniciarSesion
+            // 
+            btnIniciarSesion.BackColor = Color.FromArgb(0, 107, 40);
+            btnIniciarSesion.Cursor = Cursors.Hand;
+            btnIniciarSesion.FlatStyle = FlatStyle.Flat;
+            btnIniciarSesion.Font = new Font("Segoe UI", 11F);
+            btnIniciarSesion.ForeColor = Color.White;
+            btnIniciarSesion.Location = new Point(20, 240);
+            btnIniciarSesion.Name = "btnIniciarSesion";
+            btnIniciarSesion.Size = new Size(325, 38);
+            btnIniciarSesion.TabIndex = 3;
+            btnIniciarSesion.Text = "Iniciar sesión";
+            btnIniciarSesion.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnIniciarSesion.UseVisualStyleBackColor = false;
+            // 
+            // chkRecordarme
+            // 
+            chkRecordarme.AutoSize = true;
+            chkRecordarme.Font = new Font("Segoe UI", 10F);
+            chkRecordarme.Location = new Point(20, 205);
+            chkRecordarme.Name = "chkRecordarme";
+            chkRecordarme.Size = new Size(101, 23);
+            chkRecordarme.TabIndex = 2;
+            chkRecordarme.Text = "Recordarme";
+            chkRecordarme.UseVisualStyleBackColor = true;
+            // 
+            // pnlContrasena
+            // 
+            pnlContrasena.Controls.Add(picCandado);
+            pnlContrasena.Controls.Add(picMostrar);
+            pnlContrasena.Controls.Add(txtContrasena);
+            pnlContrasena.Location = new Point(20, 155);
+            pnlContrasena.Name = "pnlContrasena";
+            pnlContrasena.Size = new Size(325, 35);
+            pnlContrasena.TabIndex = 0;
+            pnlContrasena.Paint += pnlContrasena_Paint;
+            // 
+            // picCandado
+            // 
+            picCandado.Image = (Image)resources.GetObject("picCandado.Image");
+            picCandado.Location = new Point(8, 7);
+            picCandado.Name = "picCandado";
+            picCandado.Size = new Size(20, 20);
+            picCandado.TabIndex = 10;
+            picCandado.TabStop = false;
+            // 
+            // picMostrar
+            // 
+            picMostrar.Cursor = Cursors.Hand;
+            picMostrar.Image = (Image)resources.GetObject("picMostrar.Image");
+            picMostrar.Location = new Point(292, 7);
+            picMostrar.Name = "picMostrar";
+            picMostrar.Size = new Size(20, 20);
+            picMostrar.SizeMode = PictureBoxSizeMode.Zoom;
+            picMostrar.TabIndex = 11;
+            picMostrar.TabStop = false;
+            picMostrar.Click += picMostrar_Click;
+            // 
             // txtContrasena
             // 
             txtContrasena.BorderStyle = BorderStyle.None;
@@ -149,6 +208,7 @@
             // 
             // picCorreo
             // 
+            picCorreo.Image = (Image)resources.GetObject("picCorreo.Image");
             picCorreo.Location = new Point(8, 7);
             picCorreo.Name = "picCorreo";
             picCorreo.Size = new Size(20, 20);
@@ -170,69 +230,13 @@
             // picLogo
             // 
             picLogo.BackColor = Color.Transparent;
-            picLogo.Image = Properties.Resources.Logo;
+            picLogo.Image = (Image)resources.GetObject("picLogo.Image");
             picLogo.Location = new Point(85, 20);
             picLogo.Name = "picLogo";
             picLogo.Size = new Size(275, 85);
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
             picLogo.TabIndex = 4;
             picLogo.TabStop = false;
-            // 
-            // pnlContrasena
-            // 
-            pnlContrasena.Controls.Add(picCandado);
-            pnlContrasena.Controls.Add(picMostrar);
-            pnlContrasena.Controls.Add(txtContrasena);
-            pnlContrasena.Location = new Point(20, 155);
-            pnlContrasena.Name = "pnlContrasena";
-            pnlContrasena.Size = new Size(325, 35);
-            pnlContrasena.TabIndex = 0;
-            pnlContrasena.Paint += pnlContrasena_Paint;
-            // 
-            // picCandado
-            // 
-            picCandado.Location = new Point(8, 7);
-            picCandado.Name = "picCandado";
-            picCandado.Size = new Size(20, 20);
-            picCandado.TabIndex = 10;
-            picCandado.TabStop = false;
-            // 
-            // picMostrar
-            // 
-            picMostrar.Cursor = Cursors.Hand;
-            picMostrar.Location = new Point(292, 7);
-            picMostrar.Name = "picMostrar";
-            picMostrar.Size = new Size(20, 20);
-            picMostrar.SizeMode = PictureBoxSizeMode.Zoom;
-            picMostrar.TabIndex = 11;
-            picMostrar.TabStop = false;
-            picMostrar.Click += picMostrar_Click;
-            // 
-            // chkRecordarme
-            // 
-            chkRecordarme.AutoSize = true;
-            chkRecordarme.Font = new Font("Segoe UI", 10F);
-            chkRecordarme.Location = new Point(20, 205);
-            chkRecordarme.Name = "chkRecordarme";
-            chkRecordarme.Size = new Size(101, 23);
-            chkRecordarme.TabIndex = 2;
-            chkRecordarme.Text = "Recordarme";
-            chkRecordarme.UseVisualStyleBackColor = true;
-            // 
-            // btnIniciarSesion
-            // 
-            btnIniciarSesion.BackColor = Color.FromArgb(0, 107, 40);
-            btnIniciarSesion.Cursor = Cursors.Hand;
-            btnIniciarSesion.FlatStyle = FlatStyle.Flat;
-            btnIniciarSesion.Font = new Font("Segoe UI", 11F);
-            btnIniciarSesion.ForeColor = Color.White;
-            btnIniciarSesion.Location = new Point(20, 240);
-            btnIniciarSesion.Name = "btnIniciarSesion";
-            btnIniciarSesion.Size = new Size(325, 38);
-            btnIniciarSesion.TabIndex = 3;
-            btnIniciarSesion.Text = "Iniciar sesión";
-            btnIniciarSesion.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnIniciarSesion.UseVisualStyleBackColor = false;
             // 
             // FrmLogin
             // 
@@ -251,14 +255,14 @@
             Text = "BolsilloFeliz - Iniciar sesión";
             pnlLogin.ResumeLayout(false);
             pnlLogin.PerformLayout();
-            pnlCorreo.ResumeLayout(false);
-            pnlCorreo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picCorreo).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             pnlContrasena.ResumeLayout(false);
             pnlContrasena.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picCandado).EndInit();
             ((System.ComponentModel.ISupportInitialize)picMostrar).EndInit();
+            pnlCorreo.ResumeLayout(false);
+            pnlCorreo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picCorreo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             ResumeLayout(false);
         }
 
