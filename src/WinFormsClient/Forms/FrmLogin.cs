@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using WinFormsClient.Helpers;
 
 namespace WinFormsClient.Forms
 {
@@ -19,10 +20,7 @@ namespace WinFormsClient.Forms
             Estilos.Redondear(pnlCorreo, 4);
             Estilos.Redondear(pnlContrasena, 4);
         }
-        public FrmLogin()
-        {
-            InitializeComponent();
-        }
+        
 
         private void lblCorreo_Click(object sender, EventArgs e)
         {
