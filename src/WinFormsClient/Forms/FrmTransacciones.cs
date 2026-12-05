@@ -94,37 +94,7 @@ namespace WinFormsClient.Forms
             KeyPreview = true;
         }
 
-        //private void ConfigurarEventos()
-        //{
-        //    Load += FrmTransacciones_Load;
-
-        //    btnAgregar.Click += btnAgregar_Click;
-
-        //    cmbTipo.SelectedIndexChanged +=
-        //        cmbTipo_SelectedIndexChanged;
-
-        //    dgvTransacciones.CellContentClick +=
-        //        dgvTransacciones_CellContentClick;
-
-        //    btnCerrarSesion.Click += btnCerrarSesion_Click;
-
-        //    btnCategorias.Click += btnCategorias_Click;
-
-        //    KeyDown += FrmTransacciones_KeyDown;
-
-        //    FormClosing += FrmTransacciones_FormClosing;
-
-        //    // Formularios pendientes
-        //    btnInicio.Click += ModuloPendiente_Click;
-        //    btnCuentas.Click += ModuloPendiente_Click;
-        //    btnTransferencias.Click += ModuloPendiente_Click;
-        //    btnPresupuestos.Click += ModuloPendiente_Click;
-        //    btnAhorros.Click += ModuloPendiente_Click;
-        //    btnDeudas.Click += ModuloPendiente_Click;
-        //    btnPrestamos.Click += ModuloPendiente_Click;
-        //    btnEntidades.Click += ModuloPendiente_Click;
-        //}
-
+       
         private void ConfigurarEventos()
         {
             Load += FrmTransacciones_Load;
@@ -676,31 +646,26 @@ namespace WinFormsClient.Forms
             }
         }
 
-        //// Regresar a categorías
-        //private void btnCategorias_Click(
+       
+
+        //// Cerrar sesión
+        //private void btnCerrarSesion_Click(
         //    object? sender, EventArgs e)
         //{
+        //    DialogResult respuesta = MessageBox.Show(
+        //        "¿Deseas cerrar sesión?",
+        //        "Cerrar sesión",
+        //        MessageBoxButtons.YesNo,
+        //        MessageBoxIcon.Question,
+        //        MessageBoxDefaultButton.Button2);
+
+        //    if (respuesta != DialogResult.Yes)
+        //        return;
+
+        //    SesionUsuario.CerrarSesion();
+
         //    Close();
         //}
-
-        // Cerrar sesión
-        private void btnCerrarSesion_Click(
-            object? sender, EventArgs e)
-        {
-            DialogResult respuesta = MessageBox.Show(
-                "¿Deseas cerrar sesión?",
-                "Cerrar sesión",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2);
-
-            if (respuesta != DialogResult.Yes)
-                return;
-
-            SesionUsuario.CerrarSesion();
-
-            Close();
-        }
 
         // Evitar cerrar durante una operación
         private void FrmTransacciones_FormClosing(
@@ -731,16 +696,6 @@ namespace WinFormsClient.Forms
                 MessageBoxIcon.Information);
         }
 
-        //// Módulos pendientes
-        //private void ModuloPendiente_Click(
-        //    object? sender, EventArgs e)
-        //{
-        //    if (sender is Button boton)
-        //    {
-        //        MostrarInformacion(
-        //            $"El módulo {boton.Text.Trim()} " +
-        //            "todavía no está disponible.");
-        //    }
-        //}
+        
     }
 }

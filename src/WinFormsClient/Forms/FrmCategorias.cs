@@ -52,29 +52,7 @@ namespace WinFormsClient.Forms
             KeyPreview = true;
         }
 
-        //private void ConfigurarEventos()
-        //{
-        //    btnAgregar.Click += btnAgregar_Click;
-
-        //    btnCerrarSesion.Click += btnCerrarSesion_Click;
-
-        //    dgvCategorias.CellContentClick +=
-        //        dgvCategorias_CellContentClick;
-
-        //    KeyDown += FrmCategorias_KeyDown;
-
-        //    btnCuentas.Click += ModuloPendiente_Click;
-        //    btnTransacciones.Click += btnTransacciones_Click;
-        //    btnTransferencias.Click += ModuloPendiente_Click;
-        //    btnAhorros.Click += ModuloPendiente_Click;
-        //    btnEntidades.Click += btnEntidades_Click;
-        //    btnPrestamos.Click += ModuloPendiente_Click;
-        //    btnDeudas.Click += ModuloPendiente_Click;
-
-        //    FormClosing += FrmCategorias_FormClosing;
-
-        //}
-
+       
 
         private void ConfigurarEventos()
         {
@@ -410,25 +388,6 @@ namespace WinFormsClient.Forms
             }
         }
 
-        // Cerrar sesión
-        private void btnCerrarSesion_Click(
-            object? sender, EventArgs e)
-        {
-            DialogResult respuesta = MessageBox.Show(
-                "¿Deseas cerrar sesión?",
-                "Cerrar sesión",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2);
-
-            if (respuesta != DialogResult.Yes)
-                return;
-
-            SesionUsuario.CerrarSesion();
-
-            Close();
-        }
-
         // Verificar si el token sigue disponible
         private void VerificarSesion()
         {
@@ -477,30 +436,7 @@ namespace WinFormsClient.Forms
                 MessageBoxIcon.Information);
         }
 
-        //// Módulos pendientes de implementar
-        //private void ModuloPendiente_Click(
-        //    object? sender, EventArgs e)
-        //{
-        //    if (sender is Button boton)
-        //    {
-        //        MostrarInformacion(
-        //            $"El módulo {boton.Text.Trim()} " +
-        //            "todavía no está disponible.");
-        //    }
-        //}
-
-        //private void btnInicio_Click(
-        //    object sender, EventArgs e)
-        //{
-        //    ModuloPendiente_Click(sender, e);
-        //}
-
-        //private void btnPresupuestos_Click(
-        //    object sender, EventArgs e)
-        //{
-        //    ModuloPendiente_Click(sender, e);
-        //}
-
+      
         private void lblUsuario_Click(
             object sender, EventArgs e)
         {
@@ -514,52 +450,6 @@ namespace WinFormsClient.Forms
         {
         }
 
-    //    private async void btnTransacciones_Click(
-    //object? sender, EventArgs e)
-    //    {
-    //        if (procesando)
-    //            return;
-
-    //        Hide();
-
-    //        try
-    //        {
-    //            using var frmTransacciones =
-    //                new FrmTransacciones();
-
-    //            frmTransacciones.ShowDialog();
-    //        }
-    //        finally
-    //        {
-    //            if (SesionUsuario.EstaAutenticado)
-    //            {
-    //                Show();
-    //            }
-    //            else
-    //            {
-    //                Close();
-    //            }
-    //        }
-
-    //        if (!SesionUsuario.EstaAutenticado)
-    //            return;
-
-    //        try
-    //        {
-    //            CambiarEstadoProcesando(true);
-
-    //            await CargarCategoriasAsync();
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ManejarError(ex);
-    //        }
-    //        finally
-    //        {
-    //            CambiarEstadoProcesando(false);
-    //        }
-
-    //        VerificarSesion();
-    //    }
+    
     }
 }
