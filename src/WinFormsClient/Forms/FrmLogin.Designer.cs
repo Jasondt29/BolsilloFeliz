@@ -1,4 +1,5 @@
-﻿namespace WinFormsClient.Forms
+﻿
+namespace WinFormsClient.Forms
 {
     partial class FrmLogin
     {
@@ -36,7 +37,6 @@
             lnkRegistro = new LinkLabel();
             lblSinCuenta = new Label();
             btnIniciarSesion = new Button();
-            chkRecordarme = new CheckBox();
             pnlContrasena = new Panel();
             picCandado = new PictureBox();
             picMostrar = new PictureBox();
@@ -94,14 +94,13 @@
             pnlLogin.Controls.Add(lblSinCuenta);
             pnlLogin.Controls.Add(btnIniciarSesion);
             pnlLogin.Controls.Add(lblTitulo);
-            pnlLogin.Controls.Add(chkRecordarme);
             pnlLogin.Controls.Add(lblCorreo);
             pnlLogin.Controls.Add(lblContrasena);
             pnlLogin.Controls.Add(pnlContrasena);
             pnlLogin.Controls.Add(pnlCorreo);
             pnlLogin.Location = new Point(40, 120);
             pnlLogin.Name = "pnlLogin";
-            pnlLogin.Size = new Size(365, 330);
+            pnlLogin.Size = new Size(365, 305);
             pnlLogin.TabIndex = 3;
             // 
             // lnkRegistro
@@ -109,7 +108,7 @@
             lnkRegistro.AutoSize = true;
             lnkRegistro.Cursor = Cursors.Hand;
             lnkRegistro.Font = new Font("Segoe UI", 9F);
-            lnkRegistro.Location = new Point(230, 290);
+            lnkRegistro.Location = new Point(230, 265);
             lnkRegistro.Name = "lnkRegistro";
             lnkRegistro.Size = new Size(59, 15);
             lnkRegistro.TabIndex = 4;
@@ -120,7 +119,7 @@
             // 
             lblSinCuenta.AutoSize = true;
             lblSinCuenta.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSinCuenta.Location = new Point(65, 290);
+            lblSinCuenta.Location = new Point(65, 265);
             lblSinCuenta.Name = "lblSinCuenta";
             lblSinCuenta.Size = new Size(129, 15);
             lblSinCuenta.TabIndex = 5;
@@ -133,7 +132,7 @@
             btnIniciarSesion.FlatStyle = FlatStyle.Flat;
             btnIniciarSesion.Font = new Font("Segoe UI", 11F);
             btnIniciarSesion.ForeColor = Color.White;
-            btnIniciarSesion.Location = new Point(20, 240);
+            btnIniciarSesion.Location = new Point(20, 212);
             btnIniciarSesion.Name = "btnIniciarSesion";
             btnIniciarSesion.Size = new Size(325, 38);
             btnIniciarSesion.TabIndex = 3;
@@ -141,19 +140,10 @@
             btnIniciarSesion.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnIniciarSesion.UseVisualStyleBackColor = false;
             // 
-            // chkRecordarme
-            // 
-            chkRecordarme.AutoSize = true;
-            chkRecordarme.Font = new Font("Segoe UI", 10F);
-            chkRecordarme.Location = new Point(20, 205);
-            chkRecordarme.Name = "chkRecordarme";
-            chkRecordarme.Size = new Size(101, 23);
-            chkRecordarme.TabIndex = 2;
-            chkRecordarme.Text = "Recordarme";
-            chkRecordarme.UseVisualStyleBackColor = true;
-            // 
             // pnlContrasena
             // 
+            pnlContrasena.BackColor = Color.White;
+            pnlContrasena.BorderStyle = BorderStyle.FixedSingle;
             pnlContrasena.Controls.Add(picCandado);
             pnlContrasena.Controls.Add(picMostrar);
             pnlContrasena.Controls.Add(txtContrasena);
@@ -169,6 +159,7 @@
             picCandado.Location = new Point(8, 7);
             picCandado.Name = "picCandado";
             picCandado.Size = new Size(20, 20);
+            picCandado.SizeMode = PictureBoxSizeMode.Zoom;
             picCandado.TabIndex = 10;
             picCandado.TabStop = false;
             // 
@@ -186,6 +177,7 @@
             // 
             // txtContrasena
             // 
+            txtContrasena.BackColor = Color.White;
             txtContrasena.BorderStyle = BorderStyle.None;
             txtContrasena.Font = new Font("Segoe UI", 11F);
             txtContrasena.Location = new Point(38, 7);
@@ -243,7 +235,7 @@
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(226, 245, 235);
-            ClientSize = new Size(444, 471);
+            ClientSize = new Size(444, 446);
             Controls.Add(picLogo);
             Controls.Add(pnlLogin);
             Font = new Font("Segoe UI", 10F);
@@ -282,7 +274,6 @@
         private PictureBox picCorreo;
         private PictureBox picCandado;
         private PictureBox picMostrar;
-        private CheckBox chkRecordarme;
         private Button btnIniciarSesion;
         private LinkLabel lnkRegistro;
     }

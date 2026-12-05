@@ -420,9 +420,3 @@ namespace WinFormsClient.Forms
         }
     }
 }
-
-
-
-
-
-
