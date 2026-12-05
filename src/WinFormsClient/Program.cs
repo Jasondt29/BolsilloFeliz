@@ -9,7 +9,8 @@ namespace WinFormsClient
         {
             ApplicationConfiguration.Initialize();
 
-            Application.Run(new FrmRegistro());
+            Application.Run(new FrmLogin());
+           
         }
     }
 }
