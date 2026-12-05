@@ -18,6 +18,8 @@ namespace WinFormsClient.Forms
 
             ConfigurarControles();
             ConfigurarEventos();
+
+            Navegacion.Configurar(this);
         }
 
         private void ConfigurarControles()
@@ -110,20 +112,14 @@ namespace WinFormsClient.Forms
             dgvEntidades.Columns.Insert(0, colNombre);
         }
 
+        
         private void ConfigurarEventos()
         {
-            // Nota: btnAgregar, btnLimpiar, btnCerrarSesion, btnMonedas, btnAlertas,
-            // dgvEntidades.CellContentClick y CellPainting ya están enlazados en FrmEntidades.Designer.cs
             Load += FrmEntidades_Load;
-            KeyDown += FrmEntidades_KeyDown;
-            FormClosing += FrmEntidades_FormClosing;
 
-            btnDashboard.Click += ModuloPendiente_Click;
-            btnCuentas.Click += ModuloPendiente_Click;
-            btnTransacciones.Click += ModuloPendiente_Click;
-            btnCategorias.Click += btnCategorias_Click;
-            btnPresupuestos.Click += ModuloPendiente_Click;
-            btnAhorros.Click += ModuloPendiente_Click;
+            KeyDown += FrmEntidades_KeyDown;
+
+            FormClosing += FrmEntidades_FormClosing;
         }
 
         // Cargar el formulario
@@ -246,15 +242,7 @@ namespace WinFormsClient.Forms
             VerificarSesion();
         }
 
-        private void btnLimpiar_Click(object? sender, EventArgs e)
-        {
-            if (procesando)
-                return;
-
-            LimpiarCampos();
-            txtNombre.Focus();
-        }
-
+       
         // Detectar los botones de la tabla
         private async void dgvEntidades_CellContentClick(
             object? sender,
@@ -374,7 +362,7 @@ namespace WinFormsClient.Forms
             return true;
         }
 
-        // Limpiar campos y cancelar edición
+        //Limpiar campos y cancelar edición
         private void LimpiarCampos()
         {
             idEntidadEditando = 0;
@@ -401,7 +389,7 @@ namespace WinFormsClient.Forms
         {
             if (e.KeyCode == Keys.Escape && !procesando)
             {
-                LimpiarCampos();
+                //LimpiarCampos();
                 txtNombre.Focus();
 
                 e.Handled = true;
@@ -415,8 +403,7 @@ namespace WinFormsClient.Forms
             procesando = estado;
 
             btnAgregar.Enabled = !estado;
-            btnLimpiar.Enabled = !estado;
-            btnCerrarSesion.Enabled = !estado;
+            //btnCerrarSesion.Enabled = !estado;
 
             txtNombre.Enabled = !estado;
             txtIdentificacion.Enabled = !estado;
@@ -438,24 +425,7 @@ namespace WinFormsClient.Forms
             {
                 btnAgregar.Text = idEntidadEditando == 0 ? "Agregar" : "Actualizar";
             }
-        }
-
-        // Cerrar sesión
-        private void btnCerrarSesion_Click(object? sender, EventArgs e)
-        {
-            DialogResult respuesta = MessageBox.Show(
-                "¿Deseas cerrar sesión?",
-                "Cerrar sesión",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2);
-
-            if (respuesta != DialogResult.Yes)
-                return;
-
-            SesionUsuario.CerrarSesion();
-            Close();
-        }
+        }     
 
         private void VerificarSesion()
         {
@@ -473,28 +443,6 @@ namespace WinFormsClient.Forms
             }
         }
 
-        private void btnCategorias_Click(object? sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void btnMonedas_Click(object? sender, EventArgs e)
-        {
-            ModuloPendiente_Click(sender, e);
-        }
-
-        private void btnAlertas_Click(object? sender, EventArgs e)
-        {
-            ModuloPendiente_Click(sender, e);
-        }
-
-        private void ModuloPendiente_Click(object? sender, EventArgs e)
-        {
-            if (sender is Button boton)
-            {
-                MostrarInformacion($"El módulo {boton.Text.Trim()} todavía no está disponible.");
-            }
-        }
 
         private void ManejarError(Exception ex)
         {

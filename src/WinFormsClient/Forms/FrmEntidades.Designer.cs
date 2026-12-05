@@ -38,7 +38,6 @@ namespace WinFormsClient.Forms
         private ComboBox cmbTipo;
 
         private Button btnAgregar;
-        private Button btnLimpiar;
         private Button btnCerrarSesion;
 
         private Button btnDashboard;
@@ -76,7 +75,7 @@ namespace WinFormsClient.Forms
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmEntidades));
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlMenu = new Panel();
             picLogo = new PictureBox();
             btnDashboard = new Button();
@@ -108,7 +107,6 @@ namespace WinFormsClient.Forms
             lblDireccion = new Label();
             txtDireccion = new TextBox();
             btnAgregar = new Button();
-            btnLimpiar = new Button();
             dgvEntidades = new DataGridView();
             colEditar = new DataGridViewButtonColumn();
             colEliminar = new DataGridViewButtonColumn();
@@ -136,17 +134,19 @@ namespace WinFormsClient.Forms
             pnlMenu.Controls.Add(btnMonedas);
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
+            pnlMenu.Margin = new Padding(3, 4, 3, 4);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(200, 600);
+            pnlMenu.Size = new Size(229, 800);
             pnlMenu.TabIndex = 1;
             // 
             // picLogo
             // 
             picLogo.BackColor = Color.Transparent;
             picLogo.Image = (Image)resources.GetObject("picLogo.Image");
-            picLogo.Location = new Point(15, 10);
+            picLogo.Location = new Point(17, 13);
+            picLogo.Margin = new Padding(3, 4, 3, 4);
             picLogo.Name = "picLogo";
-            picLogo.Size = new Size(170, 85);
+            picLogo.Size = new Size(194, 113);
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
             picLogo.TabIndex = 0;
             picLogo.TabStop = false;
@@ -159,12 +159,13 @@ namespace WinFormsClient.Forms
             btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(10, 105);
+            btnDashboard.Location = new Point(11, 140);
+            btnDashboard.Margin = new Padding(3, 4, 3, 4);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Padding = new Padding(10, 0, 0, 0);
-            btnDashboard.Size = new Size(180, 36);
+            btnDashboard.Padding = new Padding(11, 0, 0, 0);
+            btnDashboard.Size = new Size(206, 48);
             btnDashboard.TabIndex = 1;
-            btnDashboard.Text = "⌂    Dashboard";
+            btnDashboard.Text = "⌂    Inicio";
             btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
             btnDashboard.UseVisualStyleBackColor = false;
             // 
@@ -176,10 +177,11 @@ namespace WinFormsClient.Forms
             btnCuentas.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnCuentas.FlatStyle = FlatStyle.Flat;
             btnCuentas.ForeColor = Color.White;
-            btnCuentas.Location = new Point(10, 145);
+            btnCuentas.Location = new Point(11, 193);
+            btnCuentas.Margin = new Padding(3, 4, 3, 4);
             btnCuentas.Name = "btnCuentas";
-            btnCuentas.Padding = new Padding(10, 0, 0, 0);
-            btnCuentas.Size = new Size(180, 36);
+            btnCuentas.Padding = new Padding(11, 0, 0, 0);
+            btnCuentas.Size = new Size(206, 48);
             btnCuentas.TabIndex = 2;
             btnCuentas.Text = "▣    Cuentas";
             btnCuentas.TextAlign = ContentAlignment.MiddleLeft;
@@ -193,10 +195,11 @@ namespace WinFormsClient.Forms
             btnTransacciones.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnTransacciones.FlatStyle = FlatStyle.Flat;
             btnTransacciones.ForeColor = Color.White;
-            btnTransacciones.Location = new Point(10, 185);
+            btnTransacciones.Location = new Point(11, 247);
+            btnTransacciones.Margin = new Padding(3, 4, 3, 4);
             btnTransacciones.Name = "btnTransacciones";
-            btnTransacciones.Padding = new Padding(10, 0, 0, 0);
-            btnTransacciones.Size = new Size(180, 36);
+            btnTransacciones.Padding = new Padding(11, 0, 0, 0);
+            btnTransacciones.Size = new Size(206, 48);
             btnTransacciones.TabIndex = 3;
             btnTransacciones.Text = "⇄    Transacciones";
             btnTransacciones.TextAlign = ContentAlignment.MiddleLeft;
@@ -210,10 +213,11 @@ namespace WinFormsClient.Forms
             btnCategorias.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnCategorias.FlatStyle = FlatStyle.Flat;
             btnCategorias.ForeColor = Color.White;
-            btnCategorias.Location = new Point(10, 225);
+            btnCategorias.Location = new Point(11, 300);
+            btnCategorias.Margin = new Padding(3, 4, 3, 4);
             btnCategorias.Name = "btnCategorias";
-            btnCategorias.Padding = new Padding(10, 0, 0, 0);
-            btnCategorias.Size = new Size(180, 36);
+            btnCategorias.Padding = new Padding(11, 0, 0, 0);
+            btnCategorias.Size = new Size(206, 48);
             btnCategorias.TabIndex = 4;
             btnCategorias.Text = "▦    Categorías";
             btnCategorias.TextAlign = ContentAlignment.MiddleLeft;
@@ -227,10 +231,11 @@ namespace WinFormsClient.Forms
             btnPresupuestos.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnPresupuestos.FlatStyle = FlatStyle.Flat;
             btnPresupuestos.ForeColor = Color.White;
-            btnPresupuestos.Location = new Point(10, 265);
+            btnPresupuestos.Location = new Point(11, 353);
+            btnPresupuestos.Margin = new Padding(3, 4, 3, 4);
             btnPresupuestos.Name = "btnPresupuestos";
-            btnPresupuestos.Padding = new Padding(10, 0, 0, 0);
-            btnPresupuestos.Size = new Size(180, 36);
+            btnPresupuestos.Padding = new Padding(11, 0, 0, 0);
+            btnPresupuestos.Size = new Size(206, 48);
             btnPresupuestos.TabIndex = 5;
             btnPresupuestos.Text = "▤    Presupuestos";
             btnPresupuestos.TextAlign = ContentAlignment.MiddleLeft;
@@ -244,10 +249,11 @@ namespace WinFormsClient.Forms
             btnAhorros.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
             btnAhorros.FlatStyle = FlatStyle.Flat;
             btnAhorros.ForeColor = Color.White;
-            btnAhorros.Location = new Point(10, 305);
+            btnAhorros.Location = new Point(11, 407);
+            btnAhorros.Margin = new Padding(3, 4, 3, 4);
             btnAhorros.Name = "btnAhorros";
-            btnAhorros.Padding = new Padding(10, 0, 0, 0);
-            btnAhorros.Size = new Size(180, 36);
+            btnAhorros.Padding = new Padding(11, 0, 0, 0);
+            btnAhorros.Size = new Size(206, 48);
             btnAhorros.TabIndex = 6;
             btnAhorros.Text = "$    Ahorros";
             btnAhorros.TextAlign = ContentAlignment.MiddleLeft;
@@ -262,14 +268,15 @@ namespace WinFormsClient.Forms
             btnAlertas.FlatStyle = FlatStyle.Flat;
             btnAlertas.ForeColor = Color.White;
             btnAlertas.Location = new Point(0, 0);
+            btnAlertas.Margin = new Padding(3, 4, 3, 4);
             btnAlertas.Name = "btnAlertas";
-            btnAlertas.Padding = new Padding(10, 0, 0, 0);
-            btnAlertas.Size = new Size(180, 36);
+            btnAlertas.Padding = new Padding(11, 0, 0, 0);
+            btnAlertas.Size = new Size(206, 48);
             btnAlertas.TabIndex = 7;
             btnAlertas.Text = "♧    Alertas";
             btnAlertas.TextAlign = ContentAlignment.MiddleLeft;
             btnAlertas.UseVisualStyleBackColor = false;
-            btnAlertas.Click += btnAlertas_Click;
+          //  btnAlertas.Click += btnAlertas_Click;
             // 
             // btnEntidades
             // 
@@ -280,31 +287,15 @@ namespace WinFormsClient.Forms
             btnEntidades.FlatStyle = FlatStyle.Flat;
             btnEntidades.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnEntidades.ForeColor = Color.White;
-            btnEntidades.Location = new Point(10, 345);
+            btnEntidades.Location = new Point(11, 460);
+            btnEntidades.Margin = new Padding(3, 4, 3, 4);
             btnEntidades.Name = "btnEntidades";
-            btnEntidades.Padding = new Padding(10, 0, 0, 0);
-            btnEntidades.Size = new Size(180, 36);
+            btnEntidades.Padding = new Padding(11, 0, 0, 0);
+            btnEntidades.Size = new Size(206, 48);
             btnEntidades.TabIndex = 8;
             btnEntidades.Text = "▣    Entidades";
             btnEntidades.TextAlign = ContentAlignment.MiddleLeft;
             btnEntidades.UseVisualStyleBackColor = false;
-            // 
-            // btnMonedas
-            // 
-            btnMonedas.BackColor = Color.FromArgb(8, 69, 42);
-            btnMonedas.Cursor = Cursors.Hand;
-            btnMonedas.FlatAppearance.BorderSize = 0;
-            btnMonedas.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
-            btnMonedas.FlatStyle = FlatStyle.Flat;
-            btnMonedas.ForeColor = Color.White;
-            btnMonedas.Location = new Point(10, 425);
-            btnMonedas.Name = "btnMonedas";
-            btnMonedas.Padding = new Padding(10, 0, 0, 0);
-            btnMonedas.Size = new Size(180, 48);
-            btnMonedas.TabIndex = 9;
-            btnMonedas.TextAlign = ContentAlignment.MiddleLeft;
-            btnMonedas.UseVisualStyleBackColor = false;
-            btnMonedas.Click += btnMonedas_Click;
             // 
             // pnlSuperior
             // 
@@ -314,17 +305,18 @@ namespace WinFormsClient.Forms
             pnlSuperior.Controls.Add(btnCerrarSesion);
             pnlSuperior.Dock = DockStyle.Top;
             pnlSuperior.Location = new Point(0, 0);
+            pnlSuperior.Margin = new Padding(3, 4, 3, 4);
             pnlSuperior.Name = "pnlSuperior";
-            pnlSuperior.Size = new Size(1104, 50);
+            pnlSuperior.Size = new Size(1261, 67);
             pnlSuperior.TabIndex = 2;
             // 
             // lblTitulo
             // 
             lblTitulo.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             lblTitulo.ForeColor = Color.White;
-            lblTitulo.Location = new Point(20, 8);
+            lblTitulo.Location = new Point(23, 11);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(300, 34);
+            lblTitulo.Size = new Size(343, 45);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Entidades";
             // 
@@ -333,9 +325,9 @@ namespace WinFormsClient.Forms
             lblUsuario.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblUsuario.Font = new Font("Segoe UI", 10F);
             lblUsuario.ForeColor = Color.White;
-            lblUsuario.Location = new Point(724, 10);
+            lblUsuario.Location = new Point(826, 13);
             lblUsuario.Name = "lblUsuario";
-            lblUsuario.Size = new Size(220, 30);
+            lblUsuario.Size = new Size(251, 40);
             lblUsuario.TabIndex = 1;
             lblUsuario.Text = "Hola, Juan Pérez";
             lblUsuario.TextAlign = ContentAlignment.MiddleRight;
@@ -350,13 +342,14 @@ namespace WinFormsClient.Forms
             btnCerrarSesion.FlatStyle = FlatStyle.Flat;
             btnCerrarSesion.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnCerrarSesion.ForeColor = Color.White;
-            btnCerrarSesion.Location = new Point(959, 8);
+            btnCerrarSesion.Location = new Point(1095, 11);
+            btnCerrarSesion.Margin = new Padding(3, 4, 3, 4);
             btnCerrarSesion.Name = "btnCerrarSesion";
-            btnCerrarSesion.Size = new Size(130, 34);
+            btnCerrarSesion.Size = new Size(149, 45);
             btnCerrarSesion.TabIndex = 2;
             btnCerrarSesion.Text = "Cerrar sesión";
             btnCerrarSesion.UseVisualStyleBackColor = false;
-            btnCerrarSesion.Click += btnCerrarSesion_Click;
+           
             // 
             // pnlContenido
             // 
@@ -365,9 +358,10 @@ namespace WinFormsClient.Forms
             pnlContenido.Controls.Add(dgvEntidades);
             pnlContenido.Controls.Add(pnlSuperior);
             pnlContenido.Dock = DockStyle.Fill;
-            pnlContenido.Location = new Point(200, 0);
+            pnlContenido.Location = new Point(229, 0);
+            pnlContenido.Margin = new Padding(3, 4, 3, 4);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(1104, 600);
+            pnlContenido.Size = new Size(1261, 800);
             pnlContenido.TabIndex = 0;
             // 
             // pnlFormulario
@@ -388,10 +382,10 @@ namespace WinFormsClient.Forms
             pnlFormulario.Controls.Add(lblDireccion);
             pnlFormulario.Controls.Add(txtDireccion);
             pnlFormulario.Controls.Add(btnAgregar);
-            pnlFormulario.Controls.Add(btnLimpiar);
-            pnlFormulario.Location = new Point(20, 65);
+            pnlFormulario.Location = new Point(23, 87);
+            pnlFormulario.Margin = new Padding(3, 4, 3, 4);
             pnlFormulario.Name = "pnlFormulario";
-            pnlFormulario.Size = new Size(1964, 205);
+            pnlFormulario.Size = new Size(2244, 273);
             pnlFormulario.TabIndex = 0;
             // 
             // lblNuevaEntidad
@@ -399,18 +393,18 @@ namespace WinFormsClient.Forms
             lblNuevaEntidad.AutoSize = true;
             lblNuevaEntidad.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblNuevaEntidad.ForeColor = Color.FromArgb(8, 22, 63);
-            lblNuevaEntidad.Location = new Point(15, 5);
+            lblNuevaEntidad.Location = new Point(17, 7);
             lblNuevaEntidad.Name = "lblNuevaEntidad";
-            lblNuevaEntidad.Size = new Size(123, 21);
+            lblNuevaEntidad.Size = new Size(151, 28);
             lblNuevaEntidad.TabIndex = 0;
             lblNuevaEntidad.Text = "Nueva entidad";
             // 
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(15, 42);
+            lblNombre.Location = new Point(17, 56);
             lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(54, 15);
+            lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 1;
             lblNombre.Text = "Nombre:";
             // 
@@ -419,18 +413,19 @@ namespace WinFormsClient.Forms
             txtNombre.BackColor = Color.White;
             txtNombre.BorderStyle = BorderStyle.FixedSingle;
             txtNombre.Font = new Font("Segoe UI", 11F);
-            txtNombre.Location = new Point(150, 37);
+            txtNombre.Location = new Point(171, 49);
+            txtNombre.Margin = new Padding(3, 4, 3, 4);
             txtNombre.Name = "txtNombre";
             txtNombre.PlaceholderText = "Nombre de la entidad";
-            txtNombre.Size = new Size(350, 27);
+            txtNombre.Size = new Size(400, 32);
             txtNombre.TabIndex = 0;
             // 
             // lblIdentificacion
             // 
             lblIdentificacion.AutoSize = true;
-            lblIdentificacion.Location = new Point(15, 82);
+            lblIdentificacion.Location = new Point(17, 109);
             lblIdentificacion.Name = "lblIdentificacion";
-            lblIdentificacion.Size = new Size(82, 15);
+            lblIdentificacion.Size = new Size(102, 20);
             lblIdentificacion.TabIndex = 2;
             lblIdentificacion.Text = "Identificación:";
             // 
@@ -439,18 +434,19 @@ namespace WinFormsClient.Forms
             txtIdentificacion.BackColor = Color.White;
             txtIdentificacion.BorderStyle = BorderStyle.FixedSingle;
             txtIdentificacion.Font = new Font("Segoe UI", 11F);
-            txtIdentificacion.Location = new Point(150, 77);
+            txtIdentificacion.Location = new Point(171, 103);
+            txtIdentificacion.Margin = new Padding(3, 4, 3, 4);
             txtIdentificacion.Name = "txtIdentificacion";
             txtIdentificacion.PlaceholderText = "RNC o identificación";
-            txtIdentificacion.Size = new Size(350, 27);
+            txtIdentificacion.Size = new Size(400, 32);
             txtIdentificacion.TabIndex = 2;
             // 
             // lblEmail
             // 
             lblEmail.AutoSize = true;
-            lblEmail.Location = new Point(15, 122);
+            lblEmail.Location = new Point(17, 163);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(39, 15);
+            lblEmail.Size = new Size(49, 20);
             lblEmail.TabIndex = 3;
             lblEmail.Text = "Email:";
             // 
@@ -459,18 +455,19 @@ namespace WinFormsClient.Forms
             txtEmail.BackColor = Color.White;
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.Font = new Font("Segoe UI", 11F);
-            txtEmail.Location = new Point(150, 117);
+            txtEmail.Location = new Point(171, 156);
+            txtEmail.Margin = new Padding(3, 4, 3, 4);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "Correo electrónico";
-            txtEmail.Size = new Size(350, 27);
+            txtEmail.Size = new Size(400, 32);
             txtEmail.TabIndex = 4;
             // 
             // lblTipo
             // 
             lblTipo.AutoSize = true;
-            lblTipo.Location = new Point(550, 42);
+            lblTipo.Location = new Point(629, 56);
             lblTipo.Name = "lblTipo";
-            lblTipo.Size = new Size(34, 15);
+            lblTipo.Size = new Size(42, 20);
             lblTipo.TabIndex = 5;
             lblTipo.Text = "Tipo:";
             // 
@@ -482,17 +479,18 @@ namespace WinFormsClient.Forms
             cmbTipo.Font = new Font("Segoe UI", 11F);
             cmbTipo.FormattingEnabled = true;
             cmbTipo.Items.AddRange(new object[] { "Banco", "Cooperativa", "Comercio", "Telecomunicaciones", "Servicios", "Institución financiera", "Otro" });
-            cmbTipo.Location = new Point(670, 37);
+            cmbTipo.Location = new Point(766, 49);
+            cmbTipo.Margin = new Padding(3, 4, 3, 4);
             cmbTipo.Name = "cmbTipo";
-            cmbTipo.Size = new Size(1279, 28);
+            cmbTipo.Size = new Size(1460, 33);
             cmbTipo.TabIndex = 1;
             // 
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(550, 82);
+            lblTelefono.Location = new Point(629, 109);
             lblTelefono.Name = "lblTelefono";
-            lblTelefono.Size = new Size(56, 15);
+            lblTelefono.Size = new Size(70, 20);
             lblTelefono.TabIndex = 6;
             lblTelefono.Text = "Teléfono:";
             // 
@@ -502,18 +500,19 @@ namespace WinFormsClient.Forms
             txtTelefono.BackColor = Color.White;
             txtTelefono.BorderStyle = BorderStyle.FixedSingle;
             txtTelefono.Font = new Font("Segoe UI", 11F);
-            txtTelefono.Location = new Point(670, 77);
+            txtTelefono.Location = new Point(766, 103);
+            txtTelefono.Margin = new Padding(3, 4, 3, 4);
             txtTelefono.Name = "txtTelefono";
             txtTelefono.PlaceholderText = "(809) 000-0000";
-            txtTelefono.Size = new Size(1279, 27);
+            txtTelefono.Size = new Size(1460, 32);
             txtTelefono.TabIndex = 3;
             // 
             // lblDireccion
             // 
             lblDireccion.AutoSize = true;
-            lblDireccion.Location = new Point(550, 122);
+            lblDireccion.Location = new Point(629, 163);
             lblDireccion.Name = "lblDireccion";
-            lblDireccion.Size = new Size(60, 15);
+            lblDireccion.Size = new Size(75, 20);
             lblDireccion.TabIndex = 7;
             lblDireccion.Text = "Dirección:";
             // 
@@ -523,10 +522,11 @@ namespace WinFormsClient.Forms
             txtDireccion.BackColor = Color.White;
             txtDireccion.BorderStyle = BorderStyle.FixedSingle;
             txtDireccion.Font = new Font("Segoe UI", 11F);
-            txtDireccion.Location = new Point(670, 117);
+            txtDireccion.Location = new Point(766, 156);
+            txtDireccion.Margin = new Padding(3, 4, 3, 4);
             txtDireccion.Name = "txtDireccion";
             txtDireccion.PlaceholderText = "Dirección de la entidad";
-            txtDireccion.Size = new Size(1279, 27);
+            txtDireccion.Size = new Size(1460, 32);
             txtDireccion.TabIndex = 5;
             // 
             // btnAgregar
@@ -538,30 +538,14 @@ namespace WinFormsClient.Forms
             btnAgregar.FlatStyle = FlatStyle.Flat;
             btnAgregar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnAgregar.ForeColor = Color.White;
-            btnAgregar.Location = new Point(365, 160);
+            btnAgregar.Location = new Point(417, 213);
+            btnAgregar.Margin = new Padding(3, 4, 3, 4);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(200, 36);
+            btnAgregar.Size = new Size(229, 48);
             btnAgregar.TabIndex = 6;
             btnAgregar.Text = "+   Agregar entidad";
             btnAgregar.UseVisualStyleBackColor = false;
             btnAgregar.Click += btnAgregar_Click;
-            // 
-            // btnLimpiar
-            // 
-            btnLimpiar.BackColor = Color.White;
-            btnLimpiar.Cursor = Cursors.Hand;
-            btnLimpiar.FlatAppearance.BorderColor = Color.FromArgb(185, 199, 197);
-            btnLimpiar.FlatAppearance.MouseOverBackColor = Color.FromArgb(235, 242, 238);
-            btnLimpiar.FlatStyle = FlatStyle.Flat;
-            btnLimpiar.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnLimpiar.ForeColor = Color.FromArgb(8, 22, 63);
-            btnLimpiar.Location = new Point(580, 160);
-            btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(125, 36);
-            btnLimpiar.TabIndex = 7;
-            btnLimpiar.Text = "↻   Limpiar";
-            btnLimpiar.UseVisualStyleBackColor = false;
-            btnLimpiar.Click += btnLimpiar_Click;
             // 
             // dgvEntidades
             // 
@@ -573,20 +557,22 @@ namespace WinFormsClient.Forms
             dgvEntidades.BackgroundColor = Color.White;
             dgvEntidades.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvEntidades.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dgvEntidades.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dgvEntidades.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvEntidades.ColumnHeadersHeight = 36;
             dgvEntidades.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvEntidades.Columns.AddRange(new DataGridViewColumn[] { colEditar, colEliminar });
             dgvEntidades.EnableHeadersVisualStyles = false;
             dgvEntidades.GridColor = Color.FromArgb(215, 225, 220);
-            dgvEntidades.Location = new Point(20, 285);
+            dgvEntidades.Location = new Point(23, 380);
+            dgvEntidades.Margin = new Padding(3, 4, 3, 4);
             dgvEntidades.MultiSelect = false;
             dgvEntidades.Name = "dgvEntidades";
             dgvEntidades.ReadOnly = true;
             dgvEntidades.RowHeadersVisible = false;
+            dgvEntidades.RowHeadersWidth = 51;
             dgvEntidades.RowTemplate.Height = 38;
             dgvEntidades.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEntidades.Size = new Size(1964, 790);
+            dgvEntidades.Size = new Size(2244, 1053);
             dgvEntidades.TabIndex = 1;
             dgvEntidades.CellContentClick += dgvEntidades_CellContentClick;
             dgvEntidades.CellPainting += dgvEntidades_CellPainting;
@@ -596,6 +582,7 @@ namespace WinFormsClient.Forms
             colEditar.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colEditar.FlatStyle = FlatStyle.Flat;
             colEditar.HeaderText = "";
+            colEditar.MinimumWidth = 6;
             colEditar.Name = "colEditar";
             colEditar.ReadOnly = true;
             colEditar.Resizable = DataGridViewTriState.False;
@@ -608,6 +595,7 @@ namespace WinFormsClient.Forms
             colEliminar.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colEliminar.FlatStyle = FlatStyle.Flat;
             colEliminar.HeaderText = "";
+            colEliminar.MinimumWidth = 6;
             colEliminar.Name = "colEliminar";
             colEliminar.ReadOnly = true;
             colEliminar.Resizable = DataGridViewTriState.False;
@@ -617,15 +605,16 @@ namespace WinFormsClient.Forms
             // 
             // FrmEntidades
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(226, 245, 235);
-            ClientSize = new Size(1304, 600);
+            ClientSize = new Size(1490, 800);
             Controls.Add(pnlContenido);
             Controls.Add(pnlMenu);
             Font = new Font("Segoe UI", 9F);
             ForeColor = Color.FromArgb(8, 22, 63);
-            MinimumSize = new Size(1320, 600);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(1506, 784);
             Name = "FrmEntidades";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BolsilloFeliz - Entidades";

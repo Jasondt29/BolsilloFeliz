@@ -23,6 +23,8 @@ namespace WinFormsClient.Forms
 
             ConfigurarControles();
             ConfigurarEventos();
+
+            Navegacion.Configurar(this);
         }
 
         private void ConfigurarControles()
@@ -92,6 +94,37 @@ namespace WinFormsClient.Forms
             KeyPreview = true;
         }
 
+        //private void ConfigurarEventos()
+        //{
+        //    Load += FrmTransacciones_Load;
+
+        //    btnAgregar.Click += btnAgregar_Click;
+
+        //    cmbTipo.SelectedIndexChanged +=
+        //        cmbTipo_SelectedIndexChanged;
+
+        //    dgvTransacciones.CellContentClick +=
+        //        dgvTransacciones_CellContentClick;
+
+        //    btnCerrarSesion.Click += btnCerrarSesion_Click;
+
+        //    btnCategorias.Click += btnCategorias_Click;
+
+        //    KeyDown += FrmTransacciones_KeyDown;
+
+        //    FormClosing += FrmTransacciones_FormClosing;
+
+        //    // Formularios pendientes
+        //    btnInicio.Click += ModuloPendiente_Click;
+        //    btnCuentas.Click += ModuloPendiente_Click;
+        //    btnTransferencias.Click += ModuloPendiente_Click;
+        //    btnPresupuestos.Click += ModuloPendiente_Click;
+        //    btnAhorros.Click += ModuloPendiente_Click;
+        //    btnDeudas.Click += ModuloPendiente_Click;
+        //    btnPrestamos.Click += ModuloPendiente_Click;
+        //    btnEntidades.Click += ModuloPendiente_Click;
+        //}
+
         private void ConfigurarEventos()
         {
             Load += FrmTransacciones_Load;
@@ -104,23 +137,9 @@ namespace WinFormsClient.Forms
             dgvTransacciones.CellContentClick +=
                 dgvTransacciones_CellContentClick;
 
-            btnCerrarSesion.Click += btnCerrarSesion_Click;
-
-            btnCategorias.Click += btnCategorias_Click;
-
             KeyDown += FrmTransacciones_KeyDown;
 
             FormClosing += FrmTransacciones_FormClosing;
-
-            // Formularios pendientes
-            btnInicio.Click += ModuloPendiente_Click;
-            btnCuentas.Click += ModuloPendiente_Click;
-            btnTransferencias.Click += ModuloPendiente_Click;
-            btnPresupuestos.Click += ModuloPendiente_Click;
-            btnAhorros.Click += ModuloPendiente_Click;
-            btnDeudas.Click += ModuloPendiente_Click;
-            btnPrestamos.Click += ModuloPendiente_Click;
-            btnEntidades.Click += ModuloPendiente_Click;
         }
 
         // Cargar formulario
@@ -657,12 +676,12 @@ namespace WinFormsClient.Forms
             }
         }
 
-        // Regresar a categorías
-        private void btnCategorias_Click(
-            object? sender, EventArgs e)
-        {
-            Close();
-        }
+        //// Regresar a categorías
+        //private void btnCategorias_Click(
+        //    object? sender, EventArgs e)
+        //{
+        //    Close();
+        //}
 
         // Cerrar sesión
         private void btnCerrarSesion_Click(
@@ -712,16 +731,16 @@ namespace WinFormsClient.Forms
                 MessageBoxIcon.Information);
         }
 
-        // Módulos pendientes
-        private void ModuloPendiente_Click(
-            object? sender, EventArgs e)
-        {
-            if (sender is Button boton)
-            {
-                MostrarInformacion(
-                    $"El módulo {boton.Text.Trim()} " +
-                    "todavía no está disponible.");
-            }
-        }
+        //// Módulos pendientes
+        //private void ModuloPendiente_Click(
+        //    object? sender, EventArgs e)
+        //{
+        //    if (sender is Button boton)
+        //    {
+        //        MostrarInformacion(
+        //            $"El módulo {boton.Text.Trim()} " +
+        //            "todavía no está disponible.");
+        //    }
+        //}
     }
 }

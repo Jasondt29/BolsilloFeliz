@@ -18,6 +18,8 @@ namespace WinFormsClient.Forms
 
             ConfigurarControles();
             ConfigurarEventos();
+
+            Navegacion.Configurar(this);
         }
 
         private void ConfigurarControles()
@@ -50,26 +52,38 @@ namespace WinFormsClient.Forms
             KeyPreview = true;
         }
 
+        //private void ConfigurarEventos()
+        //{
+        //    btnAgregar.Click += btnAgregar_Click;
+
+        //    btnCerrarSesion.Click += btnCerrarSesion_Click;
+
+        //    dgvCategorias.CellContentClick +=
+        //        dgvCategorias_CellContentClick;
+
+        //    KeyDown += FrmCategorias_KeyDown;
+
+        //    btnCuentas.Click += ModuloPendiente_Click;
+        //    btnTransacciones.Click += btnTransacciones_Click;
+        //    btnTransferencias.Click += ModuloPendiente_Click;
+        //    btnAhorros.Click += ModuloPendiente_Click;
+        //    btnEntidades.Click += btnEntidades_Click;
+        //    btnPrestamos.Click += ModuloPendiente_Click;
+        //    btnDeudas.Click += ModuloPendiente_Click;
+
+        //    FormClosing += FrmCategorias_FormClosing;
+
+        //}
+
+
         private void ConfigurarEventos()
         {
             btnAgregar.Click += btnAgregar_Click;
-
-            btnCerrarSesion.Click += btnCerrarSesion_Click;
 
             dgvCategorias.CellContentClick +=
                 dgvCategorias_CellContentClick;
 
             KeyDown += FrmCategorias_KeyDown;
-
-            btnCuentas.Click += ModuloPendiente_Click;
-            btnTransacciones.Click += btnTransacciones_Click;
-            btnTransferencias.Click += ModuloPendiente_Click;
-            btnAhorros.Click += ModuloPendiente_Click;
-            btnEntidades.Click += ModuloPendiente_Click;
-            btnPrestamos.Click += ModuloPendiente_Click;
-            btnDeudas.Click += ModuloPendiente_Click;
-
-            FormClosing += FrmCategorias_FormClosing;
         }
 
         // Cargar el formulario
@@ -463,29 +477,29 @@ namespace WinFormsClient.Forms
                 MessageBoxIcon.Information);
         }
 
-        // Módulos pendientes de implementar
-        private void ModuloPendiente_Click(
-            object? sender, EventArgs e)
-        {
-            if (sender is Button boton)
-            {
-                MostrarInformacion(
-                    $"El módulo {boton.Text.Trim()} " +
-                    "todavía no está disponible.");
-            }
-        }
+        //// Módulos pendientes de implementar
+        //private void ModuloPendiente_Click(
+        //    object? sender, EventArgs e)
+        //{
+        //    if (sender is Button boton)
+        //    {
+        //        MostrarInformacion(
+        //            $"El módulo {boton.Text.Trim()} " +
+        //            "todavía no está disponible.");
+        //    }
+        //}
 
-        private void btnInicio_Click(
-            object sender, EventArgs e)
-        {
-            ModuloPendiente_Click(sender, e);
-        }
+        //private void btnInicio_Click(
+        //    object sender, EventArgs e)
+        //{
+        //    ModuloPendiente_Click(sender, e);
+        //}
 
-        private void btnPresupuestos_Click(
-            object sender, EventArgs e)
-        {
-            ModuloPendiente_Click(sender, e);
-        }
+        //private void btnPresupuestos_Click(
+        //    object sender, EventArgs e)
+        //{
+        //    ModuloPendiente_Click(sender, e);
+        //}
 
         private void lblUsuario_Click(
             object sender, EventArgs e)
@@ -500,52 +514,52 @@ namespace WinFormsClient.Forms
         {
         }
 
-        private async void btnTransacciones_Click(
-    object? sender, EventArgs e)
-        {
-            if (procesando)
-                return;
+    //    private async void btnTransacciones_Click(
+    //object? sender, EventArgs e)
+    //    {
+    //        if (procesando)
+    //            return;
 
-            Hide();
+    //        Hide();
 
-            try
-            {
-                using var frmTransacciones =
-                    new FrmTransacciones();
+    //        try
+    //        {
+    //            using var frmTransacciones =
+    //                new FrmTransacciones();
 
-                frmTransacciones.ShowDialog();
-            }
-            finally
-            {
-                if (SesionUsuario.EstaAutenticado)
-                {
-                    Show();
-                }
-                else
-                {
-                    Close();
-                }
-            }
+    //            frmTransacciones.ShowDialog();
+    //        }
+    //        finally
+    //        {
+    //            if (SesionUsuario.EstaAutenticado)
+    //            {
+    //                Show();
+    //            }
+    //            else
+    //            {
+    //                Close();
+    //            }
+    //        }
 
-            if (!SesionUsuario.EstaAutenticado)
-                return;
+    //        if (!SesionUsuario.EstaAutenticado)
+    //            return;
 
-            try
-            {
-                CambiarEstadoProcesando(true);
+    //        try
+    //        {
+    //            CambiarEstadoProcesando(true);
 
-                await CargarCategoriasAsync();
-            }
-            catch (Exception ex)
-            {
-                ManejarError(ex);
-            }
-            finally
-            {
-                CambiarEstadoProcesando(false);
-            }
+    //            await CargarCategoriasAsync();
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ManejarError(ex);
+    //        }
+    //        finally
+    //        {
+    //            CambiarEstadoProcesando(false);
+    //        }
 
-            VerificarSesion();
-        }
+    //        VerificarSesion();
+    //    }
     }
 }
