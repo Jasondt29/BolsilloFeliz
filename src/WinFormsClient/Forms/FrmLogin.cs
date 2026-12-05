@@ -1,19 +1,7 @@
-<<<<<<< HEAD
-﻿using BolsilloFeliz.Application.DTOs;
+using BolsilloFeliz.Application.DTOs;
 using WinFormsClient.DTOs;
 using WinFormsClient.Helpers;
 using WinFormsClient.Services;
-
-=======
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using WinFormsClient.Helpers;
->>>>>>> 4a9379f2d9505bd465a40e7c129eea6a1e291ae8
 
 namespace WinFormsClient.Forms
 {
@@ -35,7 +23,6 @@ namespace WinFormsClient.Forms
 
             AcceptButton = btnIniciarSesion;
         }
-<<<<<<< HEAD
 
         private async void btnIniciarSesion_Click(
             object? sender, EventArgs e)
@@ -113,9 +100,6 @@ namespace WinFormsClient.Forms
                 UseWaitCursor = false;
             }
         }
-=======
-        
->>>>>>> 4a9379f2d9505bd465a40e7c129eea6a1e291ae8
 
         private void lnkRegistro_LinkClicked(
             object? sender,
