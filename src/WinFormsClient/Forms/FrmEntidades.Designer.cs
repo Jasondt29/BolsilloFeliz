@@ -164,7 +164,7 @@ namespace WinFormsClient.Forms
             btnDashboard.Padding = new Padding(10, 0, 0, 0);
             btnDashboard.Size = new Size(180, 36);
             btnDashboard.TabIndex = 1;
-            btnDashboard.Text = "⌂    Dashboard";
+            btnDashboard.Text = "Inicio";
             btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
             btnDashboard.UseVisualStyleBackColor = false;
             // 
@@ -181,7 +181,7 @@ namespace WinFormsClient.Forms
             btnCuentas.Padding = new Padding(10, 0, 0, 0);
             btnCuentas.Size = new Size(180, 36);
             btnCuentas.TabIndex = 2;
-            btnCuentas.Text = "▣    Cuentas";
+            btnCuentas.Text = "Cuentas";
             btnCuentas.TextAlign = ContentAlignment.MiddleLeft;
             btnCuentas.UseVisualStyleBackColor = false;
             // 
@@ -198,7 +198,7 @@ namespace WinFormsClient.Forms
             btnTransacciones.Padding = new Padding(10, 0, 0, 0);
             btnTransacciones.Size = new Size(180, 36);
             btnTransacciones.TabIndex = 3;
-            btnTransacciones.Text = "⇄    Transacciones";
+            btnTransacciones.Text = "Transacciones";
             btnTransacciones.TextAlign = ContentAlignment.MiddleLeft;
             btnTransacciones.UseVisualStyleBackColor = false;
             // 
@@ -215,7 +215,7 @@ namespace WinFormsClient.Forms
             btnCategorias.Padding = new Padding(10, 0, 0, 0);
             btnCategorias.Size = new Size(180, 36);
             btnCategorias.TabIndex = 4;
-            btnCategorias.Text = "▦    Categorías";
+            btnCategorias.Text = "Categorías";
             btnCategorias.TextAlign = ContentAlignment.MiddleLeft;
             btnCategorias.UseVisualStyleBackColor = false;
             // 
@@ -232,7 +232,7 @@ namespace WinFormsClient.Forms
             btnPresupuestos.Padding = new Padding(10, 0, 0, 0);
             btnPresupuestos.Size = new Size(180, 36);
             btnPresupuestos.TabIndex = 5;
-            btnPresupuestos.Text = "▤    Presupuestos";
+            btnPresupuestos.Text = "Presupuestos";
             btnPresupuestos.TextAlign = ContentAlignment.MiddleLeft;
             btnPresupuestos.UseVisualStyleBackColor = false;
             // 
@@ -249,7 +249,7 @@ namespace WinFormsClient.Forms
             btnAhorros.Padding = new Padding(10, 0, 0, 0);
             btnAhorros.Size = new Size(180, 36);
             btnAhorros.TabIndex = 6;
-            btnAhorros.Text = "$    Ahorros";
+            btnAhorros.Text = "Ahorros";
             btnAhorros.TextAlign = ContentAlignment.MiddleLeft;
             btnAhorros.UseVisualStyleBackColor = false;
             // 
@@ -266,7 +266,7 @@ namespace WinFormsClient.Forms
             btnAlertas.Padding = new Padding(10, 0, 0, 0);
             btnAlertas.Size = new Size(180, 36);
             btnAlertas.TabIndex = 7;
-            btnAlertas.Text = "♧    Alertas";
+            btnAlertas.Text = "Alertas";
             btnAlertas.TextAlign = ContentAlignment.MiddleLeft;
             btnAlertas.UseVisualStyleBackColor = false;
             btnAlertas.Click += btnAlertas_Click;
@@ -278,14 +278,14 @@ namespace WinFormsClient.Forms
             btnEntidades.FlatAppearance.BorderSize = 0;
             btnEntidades.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 150, 65);
             btnEntidades.FlatStyle = FlatStyle.Flat;
-            btnEntidades.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnEntidades.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEntidades.ForeColor = Color.White;
             btnEntidades.Location = new Point(10, 345);
             btnEntidades.Name = "btnEntidades";
             btnEntidades.Padding = new Padding(10, 0, 0, 0);
             btnEntidades.Size = new Size(180, 36);
             btnEntidades.TabIndex = 8;
-            btnEntidades.Text = "▣    Entidades";
+            btnEntidades.Text = "Entidades";
             btnEntidades.TextAlign = ContentAlignment.MiddleLeft;
             btnEntidades.UseVisualStyleBackColor = false;
             // 

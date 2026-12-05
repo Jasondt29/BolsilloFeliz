@@ -80,11 +80,11 @@ namespace WinFormsClient.Forms
 
             KeyDown += FrmCategorias_KeyDown;
 
-            btnCuentas.Click += ModuloPendiente_Click;
+            btnCuentas.Click += btnCuentas_Click;
             btnTransacciones.Click += ModuloPendiente_Click;
             btnTransferencias.Click += ModuloPendiente_Click;
-            btnAhorros.Click += ModuloPendiente_Click;
-            btnEntidades.Click += ModuloPendiente_Click;
+            btnAhorros.Click += btnAhorros_Click;
+            btnEntidades.Click += btnEntidades_Click;
             btnPrestamos.Click += ModuloPendiente_Click;
             btnDeudas.Click += ModuloPendiente_Click;
 
@@ -493,6 +493,40 @@ namespace WinFormsClient.Forms
                     "todavía no está disponible.");
             }
         }
+        //jason
+        private void AbrirModulo(Form formulario)
+        {
+            Hide();
+
+            try
+            {
+                using (formulario)
+                {
+                    formulario.ShowDialog();
+                }
+            }
+            finally
+            {
+                if (SesionUsuario.EstaAutenticado)
+                    Show();
+                else
+                    Close();
+            }
+        }
+
+        private void btnCuentas_Click(object? sender, EventArgs e)
+            => AbrirModulo(new FrmCuentas());
+
+        private void btnPresupuestos_Click(object sender, EventArgs e)
+            => AbrirModulo(new FrmPresupuestos());
+
+        private void btnAhorros_Click(object? sender, EventArgs e)
+            => AbrirModulo(new FrmAhorros());
+
+        private void btnEntidades_Click(object? sender, EventArgs e)
+            => AbrirModulo(new FrmEntidades());
+
+        //jason
 
         private void btnInicio_Click(
             object sender, EventArgs e)
@@ -500,11 +534,6 @@ namespace WinFormsClient.Forms
             ModuloPendiente_Click(sender, e);
         }
 
-        private void btnPresupuestos_Click(
-            object sender, EventArgs e)
-        {
-            ModuloPendiente_Click(sender, e);
-        }
 
         private void lblUsuario_Click(
             object sender, EventArgs e)
