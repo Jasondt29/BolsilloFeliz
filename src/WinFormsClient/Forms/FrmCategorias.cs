@@ -1,23 +1,4 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.ComponentModel;
-//using System.Data;
-//using System.Drawing;
-//using System.Text;
-//using System.Windows.Forms;
-
-//namespace WinFormsClient.Forms
-//{
-//    public partial class FrmCategorias : Form
-//    {
-//        public FrmCategorias()
-//        {
-//            InitializeComponent();
-//        }
-//    }
-//}
-
-using BolsilloFeliz.Application.DTOs;
+﻿using BolsilloFeliz.Application.DTOs;
 using WinFormsClient.Helpers;
 using WinFormsClient.Services;
 
@@ -81,7 +62,7 @@ namespace WinFormsClient.Forms
             KeyDown += FrmCategorias_KeyDown;
 
             btnCuentas.Click += ModuloPendiente_Click;
-            btnTransacciones.Click += ModuloPendiente_Click;
+            btnTransacciones.Click += btnTransacciones_Click;
             btnTransferencias.Click += ModuloPendiente_Click;
             btnAhorros.Click += ModuloPendiente_Click;
             btnEntidades.Click += ModuloPendiente_Click;
@@ -517,6 +498,54 @@ namespace WinFormsClient.Forms
         private void pnlSuperior_Paint(
             object sender, PaintEventArgs e)
         {
+        }
+
+        private async void btnTransacciones_Click(
+    object? sender, EventArgs e)
+        {
+            if (procesando)
+                return;
+
+            Hide();
+
+            try
+            {
+                using var frmTransacciones =
+                    new FrmTransacciones();
+
+                frmTransacciones.ShowDialog();
+            }
+            finally
+            {
+                if (SesionUsuario.EstaAutenticado)
+                {
+                    Show();
+                }
+                else
+                {
+                    Close();
+                }
+            }
+
+            if (!SesionUsuario.EstaAutenticado)
+                return;
+
+            try
+            {
+                CambiarEstadoProcesando(true);
+
+                await CargarCategoriasAsync();
+            }
+            catch (Exception ex)
+            {
+                ManejarError(ex);
+            }
+            finally
+            {
+                CambiarEstadoProcesando(false);
+            }
+
+            VerificarSesion();
         }
     }
 }

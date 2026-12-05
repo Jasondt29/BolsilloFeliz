@@ -29,47 +29,47 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmCategorias));
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlMenu = new Panel();
-            pictureBox1 = new PictureBox();
-            btnInicio = new Button();
-            btnCuentas = new Button();
-            btnTransacciones = new Button();
-            btnTransferencias = new Button();
-            btnCategorias = new Button();
-            btnPresupuestos = new Button();
-            btnAhorros = new Button();
-            btnDeudas = new Button();
-            btnPrestamos = new Button();
             btnEntidades = new Button();
+            btnPrestamos = new Button();
+            btnDeudas = new Button();
+            btnAhorros = new Button();
+            btnPresupuestos = new Button();
+            btnCategorias = new Button();
+            btnTransferencias = new Button();
+            btnTransacciones = new Button();
+            btnCuentas = new Button();
+            btnInicio = new Button();
+            pictureBox1 = new PictureBox();
             pnlSuperior = new Panel();
-            lblTitulo = new Label();
-            lblUsuario = new Label();
             btnCerrarSesion = new Button();
+            lblUsuario = new Label();
+            lblTitulo = new Label();
             pnlContenido = new Panel();
-            pnlFormulario = new Panel();
-            lblNuevaCategoria = new Label();
-            lblNombre = new Label();
-            textNombre = new TextBox();
-            lblTipo = new Label();
-            cmbTipo = new ComboBox();
-            lblDescripcion = new Label();
-            textDescripcion = new TextBox();
-            btnAgregar = new Button();
             dgvCategorias = new DataGridView();
             colNombre = new DataGridViewTextBoxColumn();
             colDescripcion = new DataGridViewTextBoxColumn();
             colEditar = new DataGridViewButtonColumn();
             colEliminar = new DataGridViewButtonColumn();
             colTipo = new DataGridViewTextBoxColumn();
+            pnlFormulario = new Panel();
+            btnAgregar = new Button();
+            textDescripcion = new TextBox();
+            lblDescripcion = new Label();
+            cmbTipo = new ComboBox();
+            lblTipo = new Label();
+            textNombre = new TextBox();
+            lblNombre = new Label();
+            lblNuevaCategoria = new Label();
             pnlMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             pnlSuperior.SuspendLayout();
             pnlContenido.SuspendLayout();
-            pnlFormulario.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategorias).BeginInit();
+            pnlFormulario.SuspendLayout();
             SuspendLayout();
             // 
             // pnlMenu
@@ -93,81 +93,86 @@
             pnlMenu.Size = new Size(200, 703);
             pnlMenu.TabIndex = 0;
             // 
-            // pictureBox1
+            // btnEntidades
             // 
-            pictureBox1.BackColor = Color.Transparent;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(15, 10);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(170, 85);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            btnEntidades.Cursor = Cursors.Hand;
+            btnEntidades.FlatAppearance.BorderSize = 0;
+            btnEntidades.FlatStyle = FlatStyle.Flat;
+            btnEntidades.Font = new Font("Segoe UI", 10F);
+            btnEntidades.ForeColor = Color.White;
+            btnEntidades.Location = new Point(10, 465);
+            btnEntidades.Name = "btnEntidades";
+            btnEntidades.Padding = new Padding(10, 0, 0, 0);
+            btnEntidades.Size = new Size(180, 36);
+            btnEntidades.TabIndex = 10;
+            btnEntidades.Text = "Entidades";
+            btnEntidades.TextAlign = ContentAlignment.MiddleLeft;
+            btnEntidades.UseVisualStyleBackColor = false;
             // 
-            // btnInicio
+            // btnPrestamos
             // 
-            btnInicio.Cursor = Cursors.Hand;
-            btnInicio.FlatAppearance.BorderSize = 0;
-            btnInicio.FlatStyle = FlatStyle.Flat;
-            btnInicio.Font = new Font("Segoe UI", 10F);
-            btnInicio.ForeColor = Color.White;
-            btnInicio.Location = new Point(10, 105);
-            btnInicio.Name = "btnInicio";
-            btnInicio.Padding = new Padding(10, 0, 0, 0);
-            btnInicio.Size = new Size(180, 36);
-            btnInicio.TabIndex = 1;
-            btnInicio.Text = "Inicio";
-            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
-            btnInicio.UseVisualStyleBackColor = false;
-            btnInicio.Click += this.btnInicio_Click;
+            btnPrestamos.Cursor = Cursors.Hand;
+            btnPrestamos.FlatAppearance.BorderSize = 0;
+            btnPrestamos.FlatStyle = FlatStyle.Flat;
+            btnPrestamos.Font = new Font("Segoe UI", 10F);
+            btnPrestamos.ForeColor = Color.White;
+            btnPrestamos.Location = new Point(10, 425);
+            btnPrestamos.Name = "btnPrestamos";
+            btnPrestamos.Padding = new Padding(10, 0, 0, 0);
+            btnPrestamos.Size = new Size(180, 36);
+            btnPrestamos.TabIndex = 9;
+            btnPrestamos.Text = "Préstamos";
+            btnPrestamos.TextAlign = ContentAlignment.MiddleLeft;
+            btnPrestamos.UseVisualStyleBackColor = false;
             // 
-            // btnCuentas
+            // btnDeudas
             // 
-            btnCuentas.Cursor = Cursors.Hand;
-            btnCuentas.FlatAppearance.BorderSize = 0;
-            btnCuentas.FlatStyle = FlatStyle.Flat;
-            btnCuentas.Font = new Font("Segoe UI", 10F);
-            btnCuentas.ForeColor = Color.White;
-            btnCuentas.Location = new Point(10, 145);
-            btnCuentas.Name = "btnCuentas";
-            btnCuentas.Padding = new Padding(10, 0, 0, 0);
-            btnCuentas.Size = new Size(180, 36);
-            btnCuentas.TabIndex = 2;
-            btnCuentas.Text = "Cuentas";
-            btnCuentas.TextAlign = ContentAlignment.MiddleLeft;
-            btnCuentas.UseVisualStyleBackColor = false;
+            btnDeudas.Cursor = Cursors.Hand;
+            btnDeudas.FlatAppearance.BorderSize = 0;
+            btnDeudas.FlatStyle = FlatStyle.Flat;
+            btnDeudas.Font = new Font("Segoe UI", 10F);
+            btnDeudas.ForeColor = Color.White;
+            btnDeudas.Location = new Point(10, 385);
+            btnDeudas.Name = "btnDeudas";
+            btnDeudas.Padding = new Padding(10, 0, 0, 0);
+            btnDeudas.Size = new Size(180, 36);
+            btnDeudas.TabIndex = 8;
+            btnDeudas.Text = "Deudas";
+            btnDeudas.TextAlign = ContentAlignment.MiddleLeft;
+            btnDeudas.UseVisualStyleBackColor = false;
             // 
-            // btnTransacciones
+            // btnAhorros
             // 
-            btnTransacciones.Cursor = Cursors.Hand;
-            btnTransacciones.FlatAppearance.BorderSize = 0;
-            btnTransacciones.FlatStyle = FlatStyle.Flat;
-            btnTransacciones.Font = new Font("Segoe UI", 10F);
-            btnTransacciones.ForeColor = Color.White;
-            btnTransacciones.Location = new Point(10, 185);
-            btnTransacciones.Name = "btnTransacciones";
-            btnTransacciones.Padding = new Padding(10, 0, 0, 0);
-            btnTransacciones.Size = new Size(180, 36);
-            btnTransacciones.TabIndex = 3;
-            btnTransacciones.Text = "Transacciones";
-            btnTransacciones.TextAlign = ContentAlignment.MiddleLeft;
-            btnTransacciones.UseVisualStyleBackColor = false;
+            btnAhorros.Cursor = Cursors.Hand;
+            btnAhorros.FlatAppearance.BorderSize = 0;
+            btnAhorros.FlatStyle = FlatStyle.Flat;
+            btnAhorros.Font = new Font("Segoe UI", 10F);
+            btnAhorros.ForeColor = Color.White;
+            btnAhorros.Location = new Point(10, 345);
+            btnAhorros.Name = "btnAhorros";
+            btnAhorros.Padding = new Padding(10, 0, 0, 0);
+            btnAhorros.Size = new Size(180, 36);
+            btnAhorros.TabIndex = 7;
+            btnAhorros.Text = "Ahorros";
+            btnAhorros.TextAlign = ContentAlignment.MiddleLeft;
+            btnAhorros.UseVisualStyleBackColor = false;
             // 
-            // btnTransferencias
+            // btnPresupuestos
             // 
-            btnTransferencias.Cursor = Cursors.Hand;
-            btnTransferencias.FlatAppearance.BorderSize = 0;
-            btnTransferencias.FlatStyle = FlatStyle.Flat;
-            btnTransferencias.Font = new Font("Segoe UI", 10F);
-            btnTransferencias.ForeColor = Color.White;
-            btnTransferencias.Location = new Point(10, 225);
-            btnTransferencias.Name = "btnTransferencias";
-            btnTransferencias.Padding = new Padding(10, 0, 0, 0);
-            btnTransferencias.Size = new Size(180, 36);
-            btnTransferencias.TabIndex = 4;
-            btnTransferencias.Text = "Transferencias";
-            btnTransferencias.TextAlign = ContentAlignment.MiddleLeft;
-            btnTransferencias.UseVisualStyleBackColor = false;
+            btnPresupuestos.Cursor = Cursors.Hand;
+            btnPresupuestos.FlatAppearance.BorderSize = 0;
+            btnPresupuestos.FlatStyle = FlatStyle.Flat;
+            btnPresupuestos.Font = new Font("Segoe UI", 10F);
+            btnPresupuestos.ForeColor = Color.White;
+            btnPresupuestos.Location = new Point(10, 305);
+            btnPresupuestos.Name = "btnPresupuestos";
+            btnPresupuestos.Padding = new Padding(10, 0, 0, 0);
+            btnPresupuestos.Size = new Size(180, 36);
+            btnPresupuestos.TabIndex = 6;
+            btnPresupuestos.Text = "Presupuestos";
+            btnPresupuestos.TextAlign = ContentAlignment.MiddleLeft;
+            btnPresupuestos.UseVisualStyleBackColor = false;
+            btnPresupuestos.Click += btnPresupuestos_Click;
             // 
             // btnCategorias
             // 
@@ -186,86 +191,81 @@
             btnCategorias.TextAlign = ContentAlignment.MiddleLeft;
             btnCategorias.UseVisualStyleBackColor = false;
             // 
-            // btnPresupuestos
+            // btnTransferencias
             // 
-            btnPresupuestos.Cursor = Cursors.Hand;
-            btnPresupuestos.FlatAppearance.BorderSize = 0;
-            btnPresupuestos.FlatStyle = FlatStyle.Flat;
-            btnPresupuestos.Font = new Font("Segoe UI", 10F);
-            btnPresupuestos.ForeColor = Color.White;
-            btnPresupuestos.Location = new Point(10, 305);
-            btnPresupuestos.Name = "btnPresupuestos";
-            btnPresupuestos.Padding = new Padding(10, 0, 0, 0);
-            btnPresupuestos.Size = new Size(180, 36);
-            btnPresupuestos.TabIndex = 6;
-            btnPresupuestos.Text = "Presupuestos";
-            btnPresupuestos.TextAlign = ContentAlignment.MiddleLeft;
-            btnPresupuestos.UseVisualStyleBackColor = false;
-            btnPresupuestos.Click += this.btnPresupuestos_Click;
+            btnTransferencias.Cursor = Cursors.Hand;
+            btnTransferencias.FlatAppearance.BorderSize = 0;
+            btnTransferencias.FlatStyle = FlatStyle.Flat;
+            btnTransferencias.Font = new Font("Segoe UI", 10F);
+            btnTransferencias.ForeColor = Color.White;
+            btnTransferencias.Location = new Point(10, 225);
+            btnTransferencias.Name = "btnTransferencias";
+            btnTransferencias.Padding = new Padding(10, 0, 0, 0);
+            btnTransferencias.Size = new Size(180, 36);
+            btnTransferencias.TabIndex = 4;
+            btnTransferencias.Text = "Transferencias";
+            btnTransferencias.TextAlign = ContentAlignment.MiddleLeft;
+            btnTransferencias.UseVisualStyleBackColor = false;
             // 
-            // btnAhorros
+            // btnTransacciones
             // 
-            btnAhorros.Cursor = Cursors.Hand;
-            btnAhorros.FlatAppearance.BorderSize = 0;
-            btnAhorros.FlatStyle = FlatStyle.Flat;
-            btnAhorros.Font = new Font("Segoe UI", 10F);
-            btnAhorros.ForeColor = Color.White;
-            btnAhorros.Location = new Point(10, 345);
-            btnAhorros.Name = "btnAhorros";
-            btnAhorros.Padding = new Padding(10, 0, 0, 0);
-            btnAhorros.Size = new Size(180, 36);
-            btnAhorros.TabIndex = 7;
-            btnAhorros.Text = "Ahorros";
-            btnAhorros.TextAlign = ContentAlignment.MiddleLeft;
-            btnAhorros.UseVisualStyleBackColor = false;
+            btnTransacciones.Cursor = Cursors.Hand;
+            btnTransacciones.FlatAppearance.BorderSize = 0;
+            btnTransacciones.FlatStyle = FlatStyle.Flat;
+            btnTransacciones.Font = new Font("Segoe UI", 10F);
+            btnTransacciones.ForeColor = Color.White;
+            btnTransacciones.Location = new Point(10, 185);
+            btnTransacciones.Name = "btnTransacciones";
+            btnTransacciones.Padding = new Padding(10, 0, 0, 0);
+            btnTransacciones.Size = new Size(180, 36);
+            btnTransacciones.TabIndex = 3;
+            btnTransacciones.Text = "Transacciones";
+            btnTransacciones.TextAlign = ContentAlignment.MiddleLeft;
+            btnTransacciones.UseVisualStyleBackColor = false;
             // 
-            // btnDeudas
+            // btnCuentas
             // 
-            btnDeudas.Cursor = Cursors.Hand;
-            btnDeudas.FlatAppearance.BorderSize = 0;
-            btnDeudas.FlatStyle = FlatStyle.Flat;
-            btnDeudas.Font = new Font("Segoe UI", 10F);
-            btnDeudas.ForeColor = Color.White;
-            btnDeudas.Location = new Point(10, 385);
-            btnDeudas.Name = "btnDeudas";
-            btnDeudas.Padding = new Padding(10, 0, 0, 0);
-            btnDeudas.Size = new Size(180, 36);
-            btnDeudas.TabIndex = 8;
-            btnDeudas.Text = "Deudas";
-            btnDeudas.TextAlign = ContentAlignment.MiddleLeft;
-            btnDeudas.UseVisualStyleBackColor = false;
+            btnCuentas.Cursor = Cursors.Hand;
+            btnCuentas.FlatAppearance.BorderSize = 0;
+            btnCuentas.FlatStyle = FlatStyle.Flat;
+            btnCuentas.Font = new Font("Segoe UI", 10F);
+            btnCuentas.ForeColor = Color.White;
+            btnCuentas.Location = new Point(10, 145);
+            btnCuentas.Name = "btnCuentas";
+            btnCuentas.Padding = new Padding(10, 0, 0, 0);
+            btnCuentas.Size = new Size(180, 36);
+            btnCuentas.TabIndex = 2;
+            btnCuentas.Text = "Cuentas";
+            btnCuentas.TextAlign = ContentAlignment.MiddleLeft;
+            btnCuentas.UseVisualStyleBackColor = false;
             // 
-            // btnPrestamos
+            // btnInicio
             // 
-            btnPrestamos.Cursor = Cursors.Hand;
-            btnPrestamos.FlatAppearance.BorderSize = 0;
-            btnPrestamos.FlatStyle = FlatStyle.Flat;
-            btnPrestamos.Font = new Font("Segoe UI", 10F);
-            btnPrestamos.ForeColor = Color.White;
-            btnPrestamos.Location = new Point(10, 425);
-            btnPrestamos.Name = "btnPrestamos";
-            btnPrestamos.Padding = new Padding(10, 0, 0, 0);
-            btnPrestamos.Size = new Size(180, 36);
-            btnPrestamos.TabIndex = 9;
-            btnPrestamos.Text = "Préstamos";
-            btnPrestamos.TextAlign = ContentAlignment.MiddleLeft;
-            btnPrestamos.UseVisualStyleBackColor = false;
+            btnInicio.Cursor = Cursors.Hand;
+            btnInicio.FlatAppearance.BorderSize = 0;
+            btnInicio.FlatStyle = FlatStyle.Flat;
+            btnInicio.Font = new Font("Segoe UI", 10F);
+            btnInicio.ForeColor = Color.White;
+            btnInicio.Location = new Point(10, 105);
+            btnInicio.Name = "btnInicio";
+            btnInicio.Padding = new Padding(10, 0, 0, 0);
+            btnInicio.Size = new Size(180, 36);
+            btnInicio.TabIndex = 1;
+            btnInicio.Text = "Inicio";
+            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
+            btnInicio.UseVisualStyleBackColor = false;
+            btnInicio.Click += btnInicio_Click;
             // 
-            // btnEntidades
+            // pictureBox1
             // 
-            btnEntidades.Cursor = Cursors.Hand;
-            btnEntidades.FlatAppearance.BorderSize = 0;
-            btnEntidades.FlatStyle = FlatStyle.Flat;
-            btnEntidades.Font = new Font("Segoe UI", 10F);
-            btnEntidades.ForeColor = Color.White;
-            btnEntidades.Location = new Point(10, 465);
-            btnEntidades.Name = "btnEntidades";
-            btnEntidades.Padding = new Padding(10, 0, 0, 0);
-            btnEntidades.Size = new Size(180, 36);
-            btnEntidades.TabIndex = 10;
-            btnEntidades.Text = "Entidades";
-            btnEntidades.TextAlign = ContentAlignment.MiddleLeft;
-            btnEntidades.UseVisualStyleBackColor = false;
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(15, 10);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(170, 85);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
             // 
             // pnlSuperior
             // 
@@ -276,165 +276,58 @@
             pnlSuperior.Dock = DockStyle.Top;
             pnlSuperior.Location = new Point(200, 0);
             pnlSuperior.Name = "pnlSuperior";
-            pnlSuperior.Size = new Size(1082, 75);
+            pnlSuperior.Size = new Size(1082, 60);
             pnlSuperior.TabIndex = 1;
-            pnlSuperior.Paint += this.pnlSuperior_Paint;
-            // 
-            // lblTitulo
-            // 
-            lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitulo.ForeColor = Color.White;
-            lblTitulo.Location = new Point(25, 12);
-            lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(189, 46);
-            lblTitulo.TabIndex = 3;
-            lblTitulo.Text = "Categorías";
-            // 
-            // lblUsuario
-            // 
-            lblUsuario.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblUsuario.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUsuario.ForeColor = Color.White;
-            lblUsuario.Location = new Point(680, 20);
-            lblUsuario.Name = "lblUsuario";
-            lblUsuario.Size = new Size(220, 30);
-            lblUsuario.TabIndex = 4;
-            lblUsuario.Text = "Hola, Juan Perez";
-            lblUsuario.TextAlign = ContentAlignment.MiddleRight;
-            lblUsuario.Click += this.lblUsuario_Click;
+            pnlSuperior.Paint += pnlSuperior_Paint;
             // 
             // btnCerrarSesion
             // 
-            btnCerrarSesion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnCerrarSesion.BackColor = Color.FromArgb(181, 42, 54);
             btnCerrarSesion.Cursor = Cursors.Hand;
             btnCerrarSesion.FlatAppearance.BorderSize = 0;
             btnCerrarSesion.FlatStyle = FlatStyle.Flat;
             btnCerrarSesion.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCerrarSesion.ForeColor = Color.White;
-            btnCerrarSesion.Location = new Point(925, 12);
+            btnCerrarSesion.Location = new Point(940, 15);
             btnCerrarSesion.Name = "btnCerrarSesion";
-            btnCerrarSesion.Size = new Size(160, 42);
-            btnCerrarSesion.TabIndex = 5;
+            btnCerrarSesion.Size = new Size(130, 36);
+            btnCerrarSesion.TabIndex = 6;
             btnCerrarSesion.Text = "Cerrar sesión";
             btnCerrarSesion.UseVisualStyleBackColor = false;
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblUsuario.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUsuario.ForeColor = Color.White;
+            lblUsuario.Location = new Point(699, 20);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(220, 30);
+            lblUsuario.TabIndex = 4;
+            lblUsuario.Text = "Hola, Juan Perez";
+            lblUsuario.TextAlign = ContentAlignment.MiddleRight;
+            lblUsuario.Click += lblUsuario_Click;
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(20, 4);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(189, 46);
+            lblTitulo.TabIndex = 3;
+            lblTitulo.Text = "Categorías";
             // 
             // pnlContenido
             // 
             pnlContenido.Controls.Add(dgvCategorias);
             pnlContenido.Controls.Add(pnlFormulario);
             pnlContenido.Dock = DockStyle.Fill;
-            pnlContenido.Location = new Point(200, 75);
+            pnlContenido.Location = new Point(200, 60);
             pnlContenido.Name = "pnlContenido";
-            pnlContenido.Size = new Size(1082, 628);
+            pnlContenido.Size = new Size(1082, 643);
             pnlContenido.TabIndex = 2;
-            // 
-            // pnlFormulario
-            // 
-            pnlFormulario.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlFormulario.Controls.Add(btnAgregar);
-            pnlFormulario.Controls.Add(textDescripcion);
-            pnlFormulario.Controls.Add(lblDescripcion);
-            pnlFormulario.Controls.Add(cmbTipo);
-            pnlFormulario.Controls.Add(lblTipo);
-            pnlFormulario.Controls.Add(textNombre);
-            pnlFormulario.Controls.Add(lblNombre);
-            pnlFormulario.Controls.Add(lblNuevaCategoria);
-            pnlFormulario.Location = new Point(20, 15);
-            pnlFormulario.Name = "pnlFormulario";
-            pnlFormulario.Size = new Size(1060, 330);
-            pnlFormulario.TabIndex = 0;
-            // 
-            // lblNuevaCategoria
-            // 
-            lblNuevaCategoria.AutoSize = true;
-            lblNuevaCategoria.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNuevaCategoria.ForeColor = Color.FromArgb(8, 22, 63);
-            lblNuevaCategoria.Location = new Point(25, 10);
-            lblNuevaCategoria.Name = "lblNuevaCategoria";
-            lblNuevaCategoria.Size = new Size(253, 41);
-            lblNuevaCategoria.TabIndex = 0;
-            lblNuevaCategoria.Text = "Nueva Categoría";
-            // 
-            // lblNombre
-            // 
-            lblNombre.AutoSize = true;
-            lblNombre.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNombre.Location = new Point(25, 75);
-            lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(82, 25);
-            lblNombre.TabIndex = 1;
-            lblNombre.Text = "Nombre:";
-            // 
-            // textNombre
-            // 
-            textNombre.BackColor = Color.White;
-            textNombre.BorderStyle = BorderStyle.FixedSingle;
-            textNombre.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textNombre.Location = new Point(210, 68);
-            textNombre.Name = "textNombre";
-            textNombre.Size = new Size(290, 31);
-            textNombre.TabIndex = 0;
-            // 
-            // lblTipo
-            // 
-            lblTipo.AutoSize = true;
-            lblTipo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTipo.Location = new Point(580, 75);
-            lblTipo.Name = "lblTipo";
-            lblTipo.Size = new Size(51, 25);
-            lblTipo.TabIndex = 2;
-            lblTipo.Text = "Tipo:";
-            // 
-            // cmbTipo
-            // 
-            cmbTipo.BackColor = Color.White;
-            cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTipo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cmbTipo.FormattingEnabled = true;
-            cmbTipo.Items.AddRange(new object[] { "Gasto", "Ingreso" });
-            cmbTipo.Location = new Point(760, 68);
-            cmbTipo.Name = "cmbTipo";
-            cmbTipo.Size = new Size(290, 33);
-            cmbTipo.TabIndex = 1;
-            // 
-            // lblDescripcion
-            // 
-            lblDescripcion.AutoSize = true;
-            lblDescripcion.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDescripcion.Location = new Point(25, 165);
-            lblDescripcion.Name = "lblDescripcion";
-            lblDescripcion.Size = new Size(108, 25);
-            lblDescripcion.TabIndex = 3;
-            lblDescripcion.Text = "Descripción:";
-            // 
-            // textDescripcion
-            // 
-            textDescripcion.BackColor = Color.White;
-            textDescripcion.BorderStyle = BorderStyle.FixedSingle;
-            textDescripcion.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textDescripcion.Location = new Point(210, 150);
-            textDescripcion.Multiline = true;
-            textDescripcion.Name = "textDescripcion";
-            textDescripcion.ScrollBars = ScrollBars.Vertical;
-            textDescripcion.Size = new Size(830, 85);
-            textDescripcion.TabIndex = 2;
-            // 
-            // btnAgregar
-            // 
-            btnAgregar.BackColor = Color.FromArgb(0, 136, 63);
-            btnAgregar.Cursor = Cursors.Hand;
-            btnAgregar.FlatAppearance.BorderSize = 0;
-            btnAgregar.FlatStyle = FlatStyle.Flat;
-            btnAgregar.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAgregar.ForeColor = Color.White;
-            btnAgregar.Location = new Point(210, 270);
-            btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(310, 55);
-            btnAgregar.TabIndex = 4;
-            btnAgregar.Text = "+     Agregar categoría";
-            btnAgregar.UseVisualStyleBackColor = false;
             // 
             // dgvCategorias
             // 
@@ -444,14 +337,14 @@
             dgvCategorias.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCategorias.BackgroundColor = Color.White;
             dgvCategorias.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(230, 238, 234);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(20, 30, 40);
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(230, 238, 234);
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(20, 30, 40);
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dgvCategorias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dgvCategorias.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCategorias.Columns.AddRange(new DataGridViewColumn[] { colNombre, colDescripcion, colEditar, colEliminar, colTipo });
             dgvCategorias.EnableHeadersVisualStyles = false;
@@ -463,7 +356,7 @@
             dgvCategorias.RowHeadersWidth = 51;
             dgvCategorias.RowTemplate.Height = 55;
             dgvCategorias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategorias.Size = new Size(1060, 340);
+            dgvCategorias.Size = new Size(1060, 355);
             dgvCategorias.TabIndex = 1;
             // 
             // colNombre
@@ -482,12 +375,12 @@
             // 
             // colEditar
             // 
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(20, 65, 120);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(20, 65, 120);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            colEditar.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(20, 65, 120);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(20, 65, 120);
+            dataGridViewCellStyle5.SelectionForeColor = Color.White;
+            colEditar.DefaultCellStyle = dataGridViewCellStyle5;
             colEditar.FlatStyle = FlatStyle.Flat;
             colEditar.HeaderText = "Editar";
             colEditar.MinimumWidth = 6;
@@ -498,12 +391,12 @@
             // 
             // colEliminar
             // 
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(200, 35, 45);
-            dataGridViewCellStyle3.ForeColor = Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(200, 35, 45);
-            dataGridViewCellStyle3.SelectionForeColor = Color.White;
-            colEliminar.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(200, 35, 45);
+            dataGridViewCellStyle6.ForeColor = Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(200, 35, 45);
+            dataGridViewCellStyle6.SelectionForeColor = Color.White;
+            colEliminar.DefaultCellStyle = dataGridViewCellStyle6;
             colEliminar.FlatStyle = FlatStyle.Flat;
             colEliminar.HeaderText = "Eliminar";
             colEliminar.MinimumWidth = 6;
@@ -519,6 +412,112 @@
             colTipo.Name = "colTipo";
             colTipo.ReadOnly = true;
             // 
+            // pnlFormulario
+            // 
+            pnlFormulario.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlFormulario.Controls.Add(btnAgregar);
+            pnlFormulario.Controls.Add(textDescripcion);
+            pnlFormulario.Controls.Add(lblDescripcion);
+            pnlFormulario.Controls.Add(cmbTipo);
+            pnlFormulario.Controls.Add(lblTipo);
+            pnlFormulario.Controls.Add(textNombre);
+            pnlFormulario.Controls.Add(lblNombre);
+            pnlFormulario.Controls.Add(lblNuevaCategoria);
+            pnlFormulario.Location = new Point(20, 15);
+            pnlFormulario.Name = "pnlFormulario";
+            pnlFormulario.Size = new Size(1060, 330);
+            pnlFormulario.TabIndex = 0;
+            // 
+            // btnAgregar
+            // 
+            btnAgregar.BackColor = Color.FromArgb(0, 136, 63);
+            btnAgregar.Cursor = Cursors.Hand;
+            btnAgregar.FlatAppearance.BorderSize = 0;
+            btnAgregar.FlatStyle = FlatStyle.Flat;
+            btnAgregar.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAgregar.ForeColor = Color.White;
+            btnAgregar.Location = new Point(210, 255);
+            btnAgregar.Name = "btnAgregar";
+            btnAgregar.Size = new Size(310, 55);
+            btnAgregar.TabIndex = 4;
+            btnAgregar.Text = "+     Agregar categoría";
+            btnAgregar.UseVisualStyleBackColor = false;
+            // 
+            // textDescripcion
+            // 
+            textDescripcion.BackColor = Color.White;
+            textDescripcion.BorderStyle = BorderStyle.FixedSingle;
+            textDescripcion.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textDescripcion.Location = new Point(210, 150);
+            textDescripcion.Multiline = true;
+            textDescripcion.Name = "textDescripcion";
+            textDescripcion.ScrollBars = ScrollBars.Vertical;
+            textDescripcion.Size = new Size(830, 85);
+            textDescripcion.TabIndex = 2;
+            // 
+            // lblDescripcion
+            // 
+            lblDescripcion.AutoSize = true;
+            lblDescripcion.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDescripcion.Location = new Point(25, 165);
+            lblDescripcion.Name = "lblDescripcion";
+            lblDescripcion.Size = new Size(108, 25);
+            lblDescripcion.TabIndex = 3;
+            lblDescripcion.Text = "Descripción:";
+            // 
+            // cmbTipo
+            // 
+            cmbTipo.BackColor = Color.White;
+            cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTipo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbTipo.FormattingEnabled = true;
+            cmbTipo.Items.AddRange(new object[] { "Gasto", "Ingreso" });
+            cmbTipo.Location = new Point(513, 73);
+            cmbTipo.Name = "cmbTipo";
+            cmbTipo.Size = new Size(290, 33);
+            cmbTipo.TabIndex = 1;
+            // 
+            // lblTipo
+            // 
+            lblTipo.AutoSize = true;
+            lblTipo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTipo.Location = new Point(456, 75);
+            lblTipo.Name = "lblTipo";
+            lblTipo.Size = new Size(51, 25);
+            lblTipo.TabIndex = 2;
+            lblTipo.Text = "Tipo:";
+            // 
+            // textNombre
+            // 
+            textNombre.BackColor = Color.White;
+            textNombre.BorderStyle = BorderStyle.FixedSingle;
+            textNombre.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textNombre.Location = new Point(113, 75);
+            textNombre.Name = "textNombre";
+            textNombre.Size = new Size(290, 31);
+            textNombre.TabIndex = 0;
+            // 
+            // lblNombre
+            // 
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNombre.Location = new Point(25, 75);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(82, 25);
+            lblNombre.TabIndex = 1;
+            lblNombre.Text = "Nombre:";
+            // 
+            // lblNuevaCategoria
+            // 
+            lblNuevaCategoria.AutoSize = true;
+            lblNuevaCategoria.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNuevaCategoria.ForeColor = Color.FromArgb(8, 22, 63);
+            lblNuevaCategoria.Location = new Point(25, 10);
+            lblNuevaCategoria.Name = "lblNuevaCategoria";
+            lblNuevaCategoria.Size = new Size(253, 41);
+            lblNuevaCategoria.TabIndex = 0;
+            lblNuevaCategoria.Text = "Nueva Categoría";
+            // 
             // FrmCategorias
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -532,15 +531,15 @@
             Name = "FrmCategorias";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BolsilloFeliz - Categorías";
-            Load += this.FrmCategorias_Load;
+            Load += FrmCategorias_Load;
             pnlMenu.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlSuperior.ResumeLayout(false);
             pnlSuperior.PerformLayout();
             pnlContenido.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvCategorias).EndInit();
             pnlFormulario.ResumeLayout(false);
             pnlFormulario.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvCategorias).EndInit();
             ResumeLayout(false);
         }
 
@@ -561,7 +560,6 @@
         private Panel pnlSuperior;
         private Label lblTitulo;
         private Label lblUsuario;
-        private Button btnCerrarSesion;
         private Panel pnlContenido;
         private Panel pnlFormulario;
         private Label lblNuevaCategoria;
@@ -578,5 +576,6 @@
         private DataGridViewButtonColumn colEditar;
         private DataGridViewButtonColumn colEliminar;
         private DataGridViewTextBoxColumn colTipo;
+        private Button btnCerrarSesion;
     }
 }
