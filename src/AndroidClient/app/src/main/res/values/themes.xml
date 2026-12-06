@@ -1,9 +1,38 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BolsilloFeliz" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+    <style name="Base.Theme.BolsilloFeliz"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/bf_green_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondary">@color/bf_navy</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/bf_text</item>
+
+        <item name="colorError">@color/bf_error</item>
+
+        <item name="android:windowBackground">
+            @color/bf_mint_soft
+        </item>
+
+        <item name="android:statusBarColor">
+            @color/bf_mint_soft
+        </item>
+
+        <item name="android:navigationBarColor">
+            @color/bf_mint_soft
+        </item>
+
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+
     </style>
 
-    <style name="Theme.BolsilloFeliz" parent="Base.Theme.BolsilloFeliz" />
+    <style name="Theme.BolsilloFeliz"
+        parent="Base.Theme.BolsilloFeliz" />
+
 </resources>
