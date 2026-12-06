@@ -65,8 +65,15 @@ class LoginActivity : AppCompatActivity() {
             iniciarSesion()
         }
 
-        // Se habilitará en el bloque de registro.
-        binding.btnIrRegistro.isEnabled = false
+        binding.btnIrRegistro.setOnClickListener {
+
+            val intent = Intent(
+                this,
+                RegistroActivity::class.java
+            )
+
+            startActivity(intent)
+        }
     }
 
     private fun iniciarSesion() {
@@ -162,6 +169,7 @@ class LoginActivity : AppCompatActivity() {
             if (cargando) View.VISIBLE else View.GONE
 
         binding.btnIniciarSesion.isEnabled = !cargando
+        binding.btnIrRegistro.isEnabled = !cargando
 
         binding.txtCorreo.isEnabled = !cargando
         binding.txtContrasena.isEnabled = !cargando
