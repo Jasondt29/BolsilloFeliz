@@ -646,26 +646,7 @@ namespace WinFormsClient.Forms
             }
         }
 
-       
-
-        //// Cerrar sesión
-        //private void btnCerrarSesion_Click(
-        //    object? sender, EventArgs e)
-        //{
-        //    DialogResult respuesta = MessageBox.Show(
-        //        "¿Deseas cerrar sesión?",
-        //        "Cerrar sesión",
-        //        MessageBoxButtons.YesNo,
-        //        MessageBoxIcon.Question,
-        //        MessageBoxDefaultButton.Button2);
-
-        //    if (respuesta != DialogResult.Yes)
-        //        return;
-
-        //    SesionUsuario.CerrarSesion();
-
-        //    Close();
-        //}
+      
 
         // Evitar cerrar durante una operación
         private void FrmTransacciones_FormClosing(
