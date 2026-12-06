@@ -22,7 +22,7 @@ interface ApiService {
 
     @GET("api/Usuarios")
     suspend fun obtenerUsuarios():
-        Response<List<UsuarioDto>>
+            Response<List<UsuarioDto>>
 
     @GET("api/Usuarios/{id}")
     suspend fun obtenerUsuario(
@@ -45,4 +45,13 @@ interface ApiService {
     suspend fun desactivarUsuario(
         @Path("id") id: Int
     ): Response<Unit>
+
+    // =====================================
+    // DASHBOARD
+    // =====================================
+
+    @GET("api/Dashboard")
+    suspend fun obtenerDashboard(
+        @Query("semanas") semanas: Int = 8
+    ): Response<DashboardDto>
 }
