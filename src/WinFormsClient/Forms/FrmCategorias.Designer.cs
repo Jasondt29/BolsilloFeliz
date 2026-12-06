@@ -172,7 +172,6 @@
             btnPresupuestos.Text = "Presupuestos";
             btnPresupuestos.TextAlign = ContentAlignment.MiddleLeft;
             btnPresupuestos.UseVisualStyleBackColor = false;
-            //btnPresupuestos.Click += btnPresupuestos_Click;
             // 
             // btnCategorias
             // 
@@ -254,7 +253,6 @@
             btnInicio.Text = "Inicio";
             btnInicio.TextAlign = ContentAlignment.MiddleLeft;
             btnInicio.UseVisualStyleBackColor = false;
-            //btnInicio.Click += btnInicio_Click;
             // 
             // pictureBox1
             // 

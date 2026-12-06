@@ -9,16 +9,18 @@ namespace WinFormsClient.Helpers
         private static readonly Dictionary<string, Func<Form>>
             formularios = new()
         {
-        //    { "btnInicio", () => new FrmInicio() },
-        //    { "btnCuentas", () => new FrmCuentas() },
+            { "btnInicio", () => new FrmInicio() },
+            { "btnCuentas", () => new FrmCuentas() },
             { "btnTransacciones", () => new FrmTransacciones() },
-            //{ "btnTransferencias", () => new FrmTransferencias() },
             { "btnCategorias", () => new FrmCategorias() },
-            //{ "btnPresupuestos", () => new FrmPresupuestos() },
-            //{ "btnAhorros", () => new FrmAhorros() },
-            //{ "btnDeudas", () => new FrmDeudas() },
-            //{ "btnPrestamos", () => new FrmPrestamos() },
+            { "btnPresupuestos", () => new FrmPresupuestos() },
+            { "btnAhorros", () => new FrmAhorros() },
             { "btnEntidades", () => new FrmEntidades() }
+
+            // Formularios pendientes de crear
+            // { "btnTransferencias", () => new FrmTransferencias() },
+            // { "btnDeudas", () => new FrmDeudas() },
+            // { "btnPrestamos", () => new FrmPrestamos() }
         };
 
         public static void Configurar(Form formulario)
@@ -45,7 +47,6 @@ namespace WinFormsClient.Helpers
             }
         }
 
-        // Iniciar la navegación
         public static void Iniciar(Form formularioInicial)
         {
             Form? formulario = formularioInicial;
@@ -84,7 +85,6 @@ namespace WinFormsClient.Helpers
             }
         }
 
-        // Navegar entre formularios
         private static void BotonNavegacion_Click(
             object? sender, EventArgs e)
         {
@@ -106,22 +106,18 @@ namespace WinFormsClient.Helpers
                 boton.Name, out var crearFormulario))
                 return;
 
-            // Evitar abrir el mismo módulo
+            // Evitar abrir el mismo formulario
             string nombreFormulario =
                 "Frm" + boton.Name.Substring(3);
 
             if (origen.GetType().Name == nombreFormulario)
                 return;
 
-            // Indicar cuál será el siguiente formulario
             siguienteFormulario = crearFormulario;
 
-            // Finalizar el formulario actual
-            origen.DialogResult = DialogResult.OK;
             origen.Close();
         }
 
-        // Cerrar sesión
         private static void BtnCerrarSesion_Click(
             object? sender, EventArgs e)
         {

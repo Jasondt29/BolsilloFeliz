@@ -403,7 +403,7 @@ namespace WinFormsClient.Forms
             procesando = estado;
 
             btnAgregar.Enabled = !estado;
-            //btnCerrarSesion.Enabled = !estado;
+            
 
             txtNombre.Enabled = !estado;
             txtIdentificacion.Enabled = !estado;

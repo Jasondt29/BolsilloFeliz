@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using WinFormsClient.Helpers;
 
 namespace WinFormsClient.Forms
 {
@@ -13,6 +7,8 @@ namespace WinFormsClient.Forms
         public FrmInicio()
         {
             InitializeComponent();
+
+            Navegacion.Configurar(this);
         }
     }
 }
