@@ -8,5 +8,8 @@ data class RegistroVisual(
     val valor: String = "",
     val detalle: String = "",
     val colorValor: Int = R.color.bf_green_dark,
-    val permiteAcciones: Boolean = true
+    val permiteAcciones: Boolean = true,
+    val progreso: Int? = null,
+    val textoAccion: String? = null,
+    val accion: (() -> Unit)? = null
 )

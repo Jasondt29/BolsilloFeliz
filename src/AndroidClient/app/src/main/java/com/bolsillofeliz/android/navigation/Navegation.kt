@@ -10,6 +10,10 @@ import com.bolsillofeliz.android.ui.categorias.CategoriasActivity
 import com.bolsillofeliz.android.ui.entidades.EntidadesActivity
 import com.bolsillofeliz.android.ui.transacciones.TransaccionesActivity
 import com.bolsillofeliz.android.ui.transferencias.TransferenciasActivity
+import com.bolsillofeliz.android.ui.presupuestos.PresupuestosActivity
+import com.bolsillofeliz.android.ui.ahorros.MetasAhorroActivity
+import com.bolsillofeliz.android.ui.deudas.DeudasActivity
+import com.bolsillofeliz.android.ui.prestamos.PrestamosActivity
 
 object Navegacion {
 
@@ -116,4 +120,37 @@ object Navegacion {
 
         return true
     }
+
+    fun irPresupuestos(activity: Activity) {
+
+        abrir(
+            activity,
+            PresupuestosActivity::class.java
+        )
+    }
+
+    fun irAhorros(activity: Activity) {
+
+        abrir(
+            activity,
+            MetasAhorroActivity::class.java
+        )
+    }
+
+    fun irDeudas(activity: Activity) {
+
+        abrir(
+            activity,
+            DeudasActivity::class.java
+        )
+    }
+
+    fun irPrestamos(activity: Activity) {
+
+        abrir(
+            activity,
+            PrestamosActivity::class.java
+        )
+    }
+
 }

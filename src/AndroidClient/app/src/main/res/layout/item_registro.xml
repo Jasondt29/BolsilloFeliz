@@ -41,6 +41,25 @@
         android:textColor="@color/bf_text_secondary"
         android:textSize="14sp" />
 
+    <ProgressBar
+        android:id="@+id/progresoRegistro"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:max="100"
+        android:progressTint="@color/bf_green_dark"
+        android:progressBackgroundTint="@color/bf_mint"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        android:textAllCaps="false" />
+
     <LinearLayout
         android:id="@+id/contenedorAcciones"
         android:layout_width="match_parent"
