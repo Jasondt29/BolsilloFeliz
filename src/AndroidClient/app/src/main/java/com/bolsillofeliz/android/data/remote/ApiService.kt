@@ -120,4 +120,89 @@ interface ApiService {
     suspend fun eliminarCategoria(
         @Path("id") id: Int
     ): Response<Unit>
+
+    // =====================================
+// ENTIDADES
+// =====================================
+
+    @GET("api/Entidades")
+    suspend fun obtenerEntidades():
+            Response<List<EntidadDto>>
+
+    @GET("api/Entidades/{id}")
+    suspend fun obtenerEntidad(
+        @Path("id") id: Int
+    ): Response<EntidadDto>
+
+    @POST("api/Entidades")
+    suspend fun registrarEntidad(
+        @Body entidad: EntidadDto
+    ): Response<Unit>
+
+    @PUT("api/Entidades/{id}")
+    suspend fun actualizarEntidad(
+        @Path("id") id: Int,
+        @Body entidad: EntidadDto
+    ): Response<Unit>
+
+    @DELETE("api/Entidades/{id}")
+    suspend fun eliminarEntidad(
+        @Path("id") id: Int
+    ): Response<Unit>
+
+// =====================================
+// TRANSACCIONES
+// =====================================
+
+    @GET("api/Transacciones")
+    suspend fun obtenerTransacciones(
+        @Query("idCuenta") idCuenta: Int? = null,
+        @Query("idCategoria") idCategoria: Int? = null
+    ): Response<List<TransaccionDto>>
+
+    @GET("api/Transacciones/{id}")
+    suspend fun obtenerTransaccion(
+        @Path("id") id: Int
+    ): Response<TransaccionDto>
+
+    @POST("api/Transacciones")
+    suspend fun registrarTransaccion(
+        @Body transaccion: TransaccionDto
+    ): Response<Unit>
+
+    @PUT("api/Transacciones/{id}")
+    suspend fun actualizarTransaccion(
+        @Path("id") id: Int,
+        @Body transaccion: TransaccionDto
+    ): Response<Unit>
+
+    @DELETE("api/Transacciones/{id}")
+    suspend fun eliminarTransaccion(
+        @Path("id") id: Int
+    ): Response<Unit>
+
+// =====================================
+// TRANSFERENCIAS
+// =====================================
+
+    @GET("api/Transferencias/detalle")
+    suspend fun obtenerTransferencias():
+            Response<List<TransferenciaCompletaDto>>
+
+    @POST("api/Transferencias/detalle")
+    suspend fun registrarTransferencia(
+        @Body transferencia: TransferenciaCompletaDto
+    ): Response<Unit>
+
+    @PUT("api/Transferencias/detalle/{id}")
+    suspend fun actualizarTransferencia(
+        @Path("id") id: Int,
+        @Body transferencia: TransferenciaCompletaDto
+    ): Response<Unit>
+
+    @DELETE("api/Transferencias/detalle/{id}")
+    suspend fun eliminarTransferencia(
+        @Path("id") id: Int
+    ): Response<Unit>
+
 }
