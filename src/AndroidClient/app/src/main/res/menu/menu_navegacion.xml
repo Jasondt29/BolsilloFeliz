@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_inicio"
+            android:title="Inicio" />
+
+        <item
+            android:id="@+id/nav_cuentas"
+            android:title="Cuentas" />
+
+        <item
+            android:id="@+id/nav_categorias"
+            android:title="Categorías" />
+
+        <item
+            android:id="@+id/nav_entidades"
+            android:title="Entidades" />
+
+        <item
+            android:id="@+id/nav_transacciones"
+            android:title="Transacciones" />
+
+        <item
+            android:id="@+id/nav_transferencias"
+            android:title="Transferencias" />
+
+        <item
+            android:id="@+id/nav_presupuestos"
+            android:title="Presupuestos" />
+
+        <item
+            android:id="@+id/nav_ahorros"
+            android:title="Metas de ahorro" />
+
+        <item
+            android:id="@+id/nav_deudas"
+            android:title="Deudas" />
+
+        <item
+            android:id="@+id/nav_prestamos"
+            android:title="Préstamos" />
+
+        <item
+            android:id="@+id/nav_notificaciones"
+            android:title="Notificaciones" />
+
+    </group>
+
+    <item android:title="Usuario">
+
+        <menu>
+
+            <item
+                android:id="@+id/nav_perfil"
+                android:title="Mi perfil" />
+
+            <item
+                android:id="@+id/nav_cerrar_sesion"
+                android:title="Cerrar sesión" />
+
+        </menu>
+
+    </item>
+
+</menu>

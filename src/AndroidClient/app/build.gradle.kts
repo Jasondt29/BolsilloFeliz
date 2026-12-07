@@ -67,6 +67,8 @@ dependencies {
     // RecyclerView - Listado de registros
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
+    implementation("androidx.drawerlayout:drawerlayout:1.2.0")
+
     // Pruebas
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
