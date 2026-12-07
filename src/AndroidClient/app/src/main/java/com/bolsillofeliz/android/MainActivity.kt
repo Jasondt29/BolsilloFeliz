@@ -160,54 +160,67 @@ class MainActivity : AppCompatActivity() {
                 when (item.itemId) {
 
                     R.id.nav_inicio -> {
+
                         cargarDashboard()
                     }
 
                     R.id.nav_cuentas -> {
+
                         Navegacion.irCuentas(this)
                     }
 
                     R.id.nav_categorias -> {
+
                         Navegacion.irCategorias(this)
                     }
 
                     R.id.nav_entidades -> {
-                        mostrarPendiente("Entidades")
+
+                        Navegacion.irEntidades(this)
                     }
 
                     R.id.nav_transacciones -> {
-                        mostrarPendiente("Transacciones")
+
+                        Navegacion.irTransacciones(this)
                     }
 
                     R.id.nav_transferencias -> {
-                        mostrarPendiente("Transferencias")
+
+                        Navegacion.irTransferencias(this)
                     }
 
                     R.id.nav_presupuestos -> {
+
                         mostrarPendiente("Presupuestos")
                     }
 
                     R.id.nav_ahorros -> {
+
                         mostrarPendiente("Metas de ahorro")
                     }
 
                     R.id.nav_deudas -> {
+
                         mostrarPendiente("Deudas")
                     }
 
                     R.id.nav_prestamos -> {
+
                         mostrarPendiente("Préstamos")
                     }
 
                     R.id.nav_notificaciones -> {
+
                         mostrarPendiente("Notificaciones")
                     }
 
                     R.id.nav_perfil -> {
+
                         mostrarPendiente("Mi perfil")
                     }
 
                     R.id.nav_cerrar_sesion -> {
+
                         confirmarCerrarSesion()
                     }
                 }
@@ -216,7 +229,7 @@ class MainActivity : AppCompatActivity() {
                     R.id.nav_inicio
                 )
 
-                true
+                false
             }
     }
 

@@ -7,12 +7,19 @@ import com.bolsillofeliz.android.session.SessionManager
 import com.bolsillofeliz.android.ui.auth.LoginActivity
 import com.bolsillofeliz.android.ui.cuentas.CuentasActivity
 import com.bolsillofeliz.android.ui.categorias.CategoriasActivity
+import com.bolsillofeliz.android.ui.entidades.EntidadesActivity
+import com.bolsillofeliz.android.ui.transacciones.TransaccionesActivity
+import com.bolsillofeliz.android.ui.transferencias.TransferenciasActivity
 
 object Navegacion {
 
     fun irInicio(activity: Activity) {
 
         if (activity is MainActivity) {
+            return
+        }
+
+        if (!verificarSesion(activity)) {
             return
         }
 
@@ -30,29 +37,46 @@ object Navegacion {
 
     fun irCuentas(activity: Activity) {
 
-        if (!verificarSesion(activity)) {
-            return
-        }
-
-        activity.startActivity(
-            Intent(
-                activity,
-                CuentasActivity::class.java
-            )
-        )
+        abrir(activity, CuentasActivity::class.java)
     }
 
     fun irCategorias(activity: Activity) {
 
+        abrir(activity, CategoriasActivity::class.java)
+    }
+
+    fun irEntidades(activity: Activity) {
+
+        abrir(activity, EntidadesActivity::class.java)
+    }
+
+    fun irTransacciones(activity: Activity) {
+
+        abrir(
+            activity,
+            TransaccionesActivity::class.java
+        )
+    }
+
+    fun irTransferencias(activity: Activity) {
+
+        abrir(
+            activity,
+            TransferenciasActivity::class.java
+        )
+    }
+
+    private fun abrir(
+        activity: Activity,
+        destino: Class<out Activity>
+    ) {
+
         if (!verificarSesion(activity)) {
             return
         }
 
         activity.startActivity(
-            Intent(
-                activity,
-                CategoriasActivity::class.java
-            )
+            Intent(activity, destino)
         )
     }
 
