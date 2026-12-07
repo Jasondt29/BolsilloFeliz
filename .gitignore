@@ -486,3 +486,39 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+
+
+# ==========================================
+# ANDROID CLIENT - Kotlin / Android Studio
+# ==========================================
+
+# Gradle
+/src/AndroidClient/.gradle/
+/src/AndroidClient/**/build/
+/src/AndroidClient/.kotlin/
+.gradle/
+
+# Android Studio
+/src/AndroidClient/.idea/
+/src/AndroidClient/**/*.iml
+
+# Configuración local del SDK
+/src/AndroidClient/local.properties
+
+# Archivos de compilación
+/src/AndroidClient/**/*.apk
+/src/AndroidClient/**/*.aab
+/src/AndroidClient/**/*.ap_
+
+# Archivos temporales
+/src/AndroidClient/**/captures/
+/src/AndroidClient/**/.cxx/
+/src/AndroidClient/**/.externalNativeBuild/
+/src/AndroidClient/**/out/
+
+# Claves y credenciales privadas
+/src/AndroidClient/**/*.jks
+/src/AndroidClient/**/*.keystore
+/src/AndroidClient/**/keystore.properties
+/src/AndroidClient/**/secrets.properties
