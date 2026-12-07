@@ -91,4 +91,33 @@ interface ApiService {
     @GET("api/Monedas")
     suspend fun obtenerMonedas():
             Response<List<MonedaDto>>
+
+    // =====================================
+// CATEGORIAS
+// =====================================
+
+    @GET("api/Categorias")
+    suspend fun obtenerCategorias():
+            Response<List<CategoriaDto>>
+
+    @GET("api/Categorias/{id}")
+    suspend fun obtenerCategoria(
+        @Path("id") id: Int
+    ): Response<CategoriaDto>
+
+    @POST("api/Categorias")
+    suspend fun registrarCategoria(
+        @Body categoria: CategoriaDto
+    ): Response<Unit>
+
+    @PUT("api/Categorias/{id}")
+    suspend fun actualizarCategoria(
+        @Path("id") id: Int,
+        @Body categoria: CategoriaDto
+    ): Response<Unit>
+
+    @DELETE("api/Categorias/{id}")
+    suspend fun eliminarCategoria(
+        @Path("id") id: Int
+    ): Response<Unit>
 }

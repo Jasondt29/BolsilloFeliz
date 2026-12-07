@@ -168,7 +168,7 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     R.id.nav_categorias -> {
-                        mostrarPendiente("Categorías")
+                        Navegacion.irCategorias(this)
                     }
 
                     R.id.nav_entidades -> {
