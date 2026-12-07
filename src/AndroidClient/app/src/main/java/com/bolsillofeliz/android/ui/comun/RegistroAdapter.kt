@@ -30,6 +30,20 @@ class RegistroAdapter<T>(
 
             val datos = representar(registro)
 
+            binding.btnEditar.visibility =
+                if (datos.permiteEditar) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
+            binding.btnEliminar.visibility =
+                if (datos.permiteEliminar) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
             binding.progresoRegistro.visibility =
                 if (datos.progreso != null) {
                     View.VISIBLE

@@ -409,4 +409,33 @@ suspend fun eliminarDetallePrestamo(
     @Path("id") id: Int
 ): Response<Unit>
 
+// ================================
+// NOTIFICACIONES
+// ================================
+
+    @GET("api/Notificaciones")
+    suspend fun obtenerNotificaciones():
+            Response<List<NotificacionDto>>
+
+    @GET("api/Notificaciones/{id}")
+    suspend fun obtenerNotificacion(
+        @Path("id") id: Int
+    ): Response<NotificacionDto>
+
+    @POST("api/Notificaciones")
+    suspend fun registrarNotificacion(
+        @Body notificacion: NotificacionDto
+    ): Response<Unit>
+
+    @PUT("api/Notificaciones/{id}")
+    suspend fun actualizarNotificacion(
+        @Path("id") id: Int,
+        @Body notificacion: NotificacionDto
+    ): Response<Unit>
+
+    @DELETE("api/Notificaciones/{id}")
+    suspend fun eliminarNotificacion(
+        @Path("id") id: Int
+    ): Response<Unit>
+
 }

@@ -11,5 +11,7 @@ data class RegistroVisual(
     val permiteAcciones: Boolean = true,
     val progreso: Int? = null,
     val textoAccion: String? = null,
-    val accion: (() -> Unit)? = null
+    val accion: (() -> Unit)? = null,
+    val permiteEditar: Boolean = true,
+    val permiteEliminar: Boolean = true
 )

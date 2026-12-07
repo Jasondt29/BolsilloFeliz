@@ -211,12 +211,12 @@ class MainActivity : AppCompatActivity() {
 
                     R.id.nav_notificaciones -> {
 
-                        mostrarPendiente("Notificaciones")
+                        Navegacion.irNotificaciones(this)
                     }
 
                     R.id.nav_perfil -> {
 
-                        mostrarPendiente("Mi perfil")
+                        Navegacion.irPerfil(this)
                     }
 
                     R.id.nav_cerrar_sesion -> {
