@@ -84,7 +84,17 @@ class MainActivity : AppCompatActivity() {
                 barras.bottom
             )
 
-            insets
+            WindowInsetsCompat.CONSUMED
+        }
+
+        ViewCompat.requestApplyInsets(binding.drawerLayout)
+
+        androidx.core.view.WindowInsetsControllerCompat(
+            window,
+            binding.root
+        ).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
         }
     }
 

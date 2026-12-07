@@ -262,6 +262,8 @@
         android:background="@color/white"
         app:headerLayout="@layout/nav_header"
         app:menu="@menu/menu_navegacion"
-        app:itemTextColor="@color/bf_navy" />
+        app:itemTextColor="@color/bf_navy"
+        app:itemBackground="@drawable/bg_menu_seleccionado"
+        app:itemShapeFillColor="@color/bf_mint" />
 
 </androidx.drawerlayout.widget.DrawerLayout>
