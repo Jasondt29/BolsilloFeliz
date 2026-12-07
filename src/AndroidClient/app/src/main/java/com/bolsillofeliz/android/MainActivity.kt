@@ -397,52 +397,9 @@ class MainActivity : AppCompatActivity() {
         binding.txtGastos.text =
             FormatoMoneda.formatear(gastos)
 
-        val contenedor = binding.contenedorSemanas
-
-        contenedor.removeAllViews()
-
-        if (dashboard.semanas.isEmpty()) {
-
-            agregarTexto(
-                contenedor,
-                "No hay movimientos semanales."
-            )
-
-            return
-        }
-
-        dashboard.semanas.forEach { semana ->
-
-            agregarTexto(
-                contenedor,
-                "Semana del ${semana.inicio.take(10)}",
-                R.color.bf_navy,
-                15f,
-                true
-            )
-
-            agregarTexto(
-                contenedor,
-                "Ingresos: ${
-                    FormatoMoneda.formatear(
-                        semana.ingresos
-                    )
-                }",
-                R.color.bf_green_dark
-            )
-
-            agregarTexto(
-                contenedor,
-                "Gastos: ${
-                    FormatoMoneda.formatear(
-                        semana.gastos
-                    )
-                }",
-                R.color.bf_error
-            )
-
-            agregarSeparador(contenedor)
-        }
+        binding.graficoSemanal.actualizarDatos(
+            dashboard.semanas
+        )
     }
 
     private fun mostrarMovimientos(
