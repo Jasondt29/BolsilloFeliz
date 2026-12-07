@@ -205,4 +205,208 @@ interface ApiService {
         @Path("id") id: Int
     ): Response<Unit>
 
+
+ // ================================
+// PRESUPUESTOS
+// ================================
+
+@GET("api/Presupuestos")
+suspend fun obtenerPresupuestos():
+    Response<List<PresupuestoDto>>
+
+@GET("api/Presupuestos/{id}")
+suspend fun obtenerPresupuesto(
+    @Path("id") id: Int
+): Response<PresupuestoDto>
+
+@POST("api/Presupuestos")
+suspend fun registrarPresupuesto(
+    @Body presupuesto: PresupuestoDto
+): Response<Unit>
+
+@PUT("api/Presupuestos/{id}")
+suspend fun actualizarPresupuesto(
+    @Path("id") id: Int,
+    @Body presupuesto: PresupuestoDto
+): Response<Unit>
+
+@DELETE("api/Presupuestos/{id}")
+suspend fun eliminarPresupuesto(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// METAS DE AHORRO
+// ================================
+
+@GET("api/MetasAhorros")
+suspend fun obtenerMetasAhorro():
+    Response<List<MetaAhorroDto>>
+
+@GET("api/MetasAhorros/{id}")
+suspend fun obtenerMetaAhorro(
+    @Path("id") id: Int
+): Response<MetaAhorroDto>
+
+@POST("api/MetasAhorros")
+suspend fun registrarMetaAhorro(
+    @Body meta: MetaAhorroDto
+): Response<Unit>
+
+@PUT("api/MetasAhorros/{id}")
+suspend fun actualizarMetaAhorro(
+    @Path("id") id: Int,
+    @Body meta: MetaAhorroDto
+): Response<Unit>
+
+@DELETE("api/MetasAhorros/{id}")
+suspend fun eliminarMetaAhorro(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// APORTES DE AHORRO
+// ================================
+
+@GET("api/AportesAhorros")
+suspend fun obtenerAportesAhorro():
+    Response<List<AporteAhorroDto>>
+
+@GET("api/AportesAhorros/{id}")
+suspend fun obtenerAporteAhorro(
+    @Path("id") id: Int
+): Response<AporteAhorroDto>
+
+@POST("api/AportesAhorros")
+suspend fun registrarAporteAhorro(
+    @Body aporte: AporteAhorroDto
+): Response<Unit>
+
+@PUT("api/AportesAhorros/{id}")
+suspend fun actualizarAporteAhorro(
+    @Path("id") id: Int,
+    @Body aporte: AporteAhorroDto
+): Response<Unit>
+
+@DELETE("api/AportesAhorros/{id}")
+suspend fun eliminarAporteAhorro(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// DEUDAS
+// ================================
+
+@GET("api/Deudas")
+suspend fun obtenerDeudas():
+    Response<List<DeudaDto>>
+
+@GET("api/Deudas/{id}")
+suspend fun obtenerDeuda(
+    @Path("id") id: Int
+): Response<DeudaDto>
+
+@POST("api/Deudas")
+suspend fun registrarDeuda(
+    @Body deuda: DeudaDto
+): Response<Unit>
+
+@PUT("api/Deudas/{id}")
+suspend fun actualizarDeuda(
+    @Path("id") id: Int,
+    @Body deuda: DeudaDto
+): Response<Unit>
+
+@DELETE("api/Deudas/{id}")
+suspend fun eliminarDeuda(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// DETALLES DE DEUDAS
+// ================================
+
+@GET("api/DetallesDeuda")
+suspend fun obtenerDetallesDeudas():
+    Response<List<DetallesDeudaDto>>
+
+@GET("api/DetallesDeuda/{id}")
+suspend fun obtenerDetalleDeuda(
+    @Path("id") id: Int
+): Response<DetallesDeudaDto>
+
+@POST("api/DetallesDeuda")
+suspend fun registrarDetalleDeuda(
+    @Body detalle: DetallesDeudaDto
+): Response<Unit>
+
+@PUT("api/DetallesDeuda/{id}")
+suspend fun actualizarDetalleDeuda(
+    @Path("id") id: Int,
+    @Body detalle: DetallesDeudaDto
+): Response<Unit>
+
+@DELETE("api/DetallesDeuda/{id}")
+suspend fun eliminarDetalleDeuda(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// PRESTAMOS
+// ================================
+
+@GET("api/Prestamos")
+suspend fun obtenerPrestamos():
+    Response<List<PrestamoDto>>
+
+@GET("api/Prestamos/{id}")
+suspend fun obtenerPrestamo(
+    @Path("id") id: Int
+): Response<PrestamoDto>
+
+@POST("api/Prestamos")
+suspend fun registrarPrestamo(
+    @Body prestamo: PrestamoDto
+): Response<Unit>
+
+@PUT("api/Prestamos/{id}")
+suspend fun actualizarPrestamo(
+    @Path("id") id: Int,
+    @Body prestamo: PrestamoDto
+): Response<Unit>
+
+@DELETE("api/Prestamos/{id}")
+suspend fun eliminarPrestamo(
+    @Path("id") id: Int
+): Response<Unit>
+
+// ================================
+// DETALLES DE PRESTAMOS
+// ================================
+
+@GET("api/DetallesPrestamo")
+suspend fun obtenerDetallesPrestamos():
+    Response<List<DetallesPrestamoDto>>
+
+@GET("api/DetallesPrestamo/{id}")
+suspend fun obtenerDetallePrestamo(
+    @Path("id") id: Int
+): Response<DetallesPrestamoDto>
+
+@POST("api/DetallesPrestamo")
+suspend fun registrarDetallePrestamo(
+    @Body detalle: DetallesPrestamoDto
+): Response<Unit>
+
+@PUT("api/DetallesPrestamo/{id}")
+suspend fun actualizarDetallePrestamo(
+    @Path("id") id: Int,
+    @Body detalle: DetallesPrestamoDto
+): Response<Unit>
+
+@DELETE("api/DetallesPrestamo/{id}")
+suspend fun eliminarDetallePrestamo(
+    @Path("id") id: Int
+): Response<Unit>
+
 }
