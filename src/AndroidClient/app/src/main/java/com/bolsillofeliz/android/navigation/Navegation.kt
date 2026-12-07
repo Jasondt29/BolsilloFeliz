@@ -5,6 +5,7 @@ import android.content.Intent
 import com.bolsillofeliz.android.MainActivity
 import com.bolsillofeliz.android.session.SessionManager
 import com.bolsillofeliz.android.ui.auth.LoginActivity
+import com.bolsillofeliz.android.ui.cuentas.CuentasActivity
 
 object Navegacion {
 
@@ -58,5 +59,19 @@ object Navegacion {
         }
 
         return true
+    }
+
+    fun irCuentas(activity: Activity) {
+
+        if (!verificarSesion(activity)) {
+            return
+        }
+
+        activity.startActivity(
+            Intent(
+                activity,
+                CuentasActivity::class.java
+            )
+        )
     }
 }

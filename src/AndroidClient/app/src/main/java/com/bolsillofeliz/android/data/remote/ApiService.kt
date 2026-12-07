@@ -54,4 +54,41 @@ interface ApiService {
     suspend fun obtenerDashboard(
         @Query("semanas") semanas: Int = 8
     ): Response<DashboardDto>
+
+    // =====================================
+// CUENTAS
+// =====================================
+
+    @GET("api/Cuentas")
+    suspend fun obtenerCuentas():
+            Response<List<CuentaDto>>
+
+    @GET("api/Cuentas/{id}")
+    suspend fun obtenerCuenta(
+        @Path("id") id: Int
+    ): Response<CuentaDto>
+
+    @POST("api/Cuentas")
+    suspend fun registrarCuenta(
+        @Body cuenta: CuentaDto
+    ): Response<Unit>
+
+    @PUT("api/Cuentas/{id}")
+    suspend fun actualizarCuenta(
+        @Path("id") id: Int,
+        @Body cuenta: CuentaDto
+    ): Response<Unit>
+
+    @DELETE("api/Cuentas/{id}")
+    suspend fun eliminarCuenta(
+        @Path("id") id: Int
+    ): Response<Unit>
+
+// =====================================
+// MONEDAS
+// =====================================
+
+    @GET("api/Monedas")
+    suspend fun obtenerMonedas():
+            Response<List<MonedaDto>>
 }

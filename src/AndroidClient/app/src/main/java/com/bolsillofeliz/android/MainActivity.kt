@@ -57,14 +57,20 @@ class MainActivity : AppCompatActivity() {
         configurarNavegacion()
         configurarBotonAtras()
 
-        cargarDashboard()
+
     }
 
     override fun onResume() {
 
         super.onResume()
 
-        Navegacion.verificarSesion(this)
+        if (!Navegacion.verificarSesion(this)) {
+            return
+        }
+
+        if (::binding.isInitialized) {
+            cargarDashboard()
+        }
     }
 
     private fun configurarInsets() {
@@ -158,7 +164,7 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     R.id.nav_cuentas -> {
-                        mostrarPendiente("Cuentas")
+                        Navegacion.irCuentas(this)
                     }
 
                     R.id.nav_categorias -> {
