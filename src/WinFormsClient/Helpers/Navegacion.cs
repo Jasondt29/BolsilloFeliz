@@ -15,12 +15,12 @@ namespace WinFormsClient.Helpers
             { "btnCategorias", () => new FrmCategorias() },
             { "btnPresupuestos", () => new FrmPresupuestos() },
             { "btnAhorros", () => new FrmAhorros() },
-            { "btnEntidades", () => new FrmEntidades() }
+            { "btnEntidades", () => new FrmEntidades() },
+            { "btnTransferencias", () => new FrmTransferencias() },
+            { "btnPrestamos", () => new FrmPrestamos() },
+            { "btnDeudas", () => new FrmDeudas() }
 
-            // Formularios pendientes de crear
-            // { "btnTransferencias", () => new FrmTransferencias() },
-            // { "btnDeudas", () => new FrmDeudas() },
-            // { "btnPrestamos", () => new FrmPrestamos() }
+
         };
 
         public static void Configurar(Form formulario)
