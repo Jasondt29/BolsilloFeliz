@@ -5,7 +5,7 @@
         /// <summary>
         /// Required designer variable.
         /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
         /// <summary>
         /// Clean up any resources being used.
@@ -35,7 +35,7 @@
 
             pnlMenu = new Panel();
             picLogo = new PictureBox();
-            btnDashboard = new Button();
+            btnInicio = new Button();
             btnCuentas = new Button();
             btnTransacciones = new Button();
             btnTransferencias = new Button();
@@ -45,7 +45,6 @@
             btnDeudas = new Button();
             btnPrestamos = new Button();
             btnEntidades = new Button();
-            btnMonedas = new Button();
 
             pnlContenido = new Panel();
             pnlSuperior = new Panel();
@@ -85,7 +84,7 @@
             // 
             pnlMenu.BackColor = Color.FromArgb(8, 69, 42);
             pnlMenu.Controls.Add(picLogo);
-            pnlMenu.Controls.Add(btnDashboard);
+            pnlMenu.Controls.Add(btnInicio);
             pnlMenu.Controls.Add(btnCuentas);
             pnlMenu.Controls.Add(btnTransacciones);
             pnlMenu.Controls.Add(btnTransferencias);
@@ -95,7 +94,6 @@
             pnlMenu.Controls.Add(btnDeudas);
             pnlMenu.Controls.Add(btnPrestamos);
             pnlMenu.Controls.Add(btnEntidades);
-            pnlMenu.Controls.Add(btnMonedas);
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
@@ -115,23 +113,23 @@
             picLogo.TabStop = false;
 
             // 
-            // btnDashboard
+            // btnInicio
             // 
-            btnDashboard.BackColor = Color.FromArgb(8, 69, 42);
-            btnDashboard.Cursor = Cursors.Hand;
-            btnDashboard.FlatAppearance.BorderSize = 0;
-            btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
-            btnDashboard.FlatStyle = FlatStyle.Flat;
-            btnDashboard.Font = new Font("Segoe UI", 10F);
-            btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(10, 105);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Padding = new Padding(10, 0, 0, 0);
-            btnDashboard.Size = new Size(180, 36);
-            btnDashboard.TabIndex = 1;
-            btnDashboard.Text = "Inicio";
-            btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
-            btnDashboard.UseVisualStyleBackColor = false;
+            btnInicio.BackColor = Color.FromArgb(8, 69, 42);
+            btnInicio.Cursor = Cursors.Hand;
+            btnInicio.FlatAppearance.BorderSize = 0;
+            btnInicio.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
+            btnInicio.FlatStyle = FlatStyle.Flat;
+            btnInicio.Font = new Font("Segoe UI", 10F);
+            btnInicio.ForeColor = Color.White;
+            btnInicio.Location = new Point(10, 105);
+            btnInicio.Name = "btnInicio";
+            btnInicio.Padding = new Padding(10, 0, 0, 0);
+            btnInicio.Size = new Size(180, 36);
+            btnInicio.TabIndex = 1;
+            btnInicio.Text = "Inicio";
+            btnInicio.TextAlign = ContentAlignment.MiddleLeft;
+            btnInicio.UseVisualStyleBackColor = false;
 
             // 
             // btnCuentas
@@ -141,7 +139,7 @@
             btnCuentas.FlatAppearance.BorderSize = 0;
             btnCuentas.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 150, 65);
             btnCuentas.FlatStyle = FlatStyle.Flat;
-            btnCuentas.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCuentas.Font = new Font("Segoe UI", 10F);
             btnCuentas.ForeColor = Color.White;
             btnCuentas.Location = new Point(10, 145);
             btnCuentas.Name = "btnCuentas";
@@ -305,25 +303,6 @@
             btnEntidades.UseVisualStyleBackColor = false;
 
             // 
-            // btnMonedas
-            // 
-            btnMonedas.BackColor = Color.FromArgb(8, 69, 42);
-            btnMonedas.Cursor = Cursors.Hand;
-            btnMonedas.FlatAppearance.BorderSize = 0;
-            btnMonedas.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 107, 40);
-            btnMonedas.FlatStyle = FlatStyle.Flat;
-            btnMonedas.Font = new Font("Segoe UI", 10F);
-            btnMonedas.ForeColor = Color.White;
-            btnMonedas.Location = new Point(10, 505);
-            btnMonedas.Name = "btnMonedas";
-            btnMonedas.Padding = new Padding(10, 0, 0, 0);
-            btnMonedas.Size = new Size(180, 36);
-            btnMonedas.TabIndex = 11;
-            btnMonedas.Text = "Monedas";
-            btnMonedas.TextAlign = ContentAlignment.MiddleLeft;
-            btnMonedas.UseVisualStyleBackColor = false;
-
-            // 
             // pnlContenido
             // 
             pnlContenido.BackColor = Color.FromArgb(226, 245, 235);
@@ -339,7 +318,7 @@
             // 
             // pnlSuperior
             // 
-            pnlSuperior.BackColor = Color.FromArgb(8, 69, 42);
+            pnlSuperior.BackColor = Color.FromArgb(7, 59, 36);
             pnlSuperior.Controls.Add(lblTitulo);
             pnlSuperior.Controls.Add(lblUsuario);
             pnlSuperior.Controls.Add(btnCerrarSesion);
@@ -353,7 +332,7 @@
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblTitulo.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(20, 12);
             lblTitulo.Name = "lblTitulo";
@@ -378,7 +357,7 @@
             // btnCerrarSesion
             // 
             btnCerrarSesion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCerrarSesion.BackColor = Color.FromArgb(200, 35, 51);
+            btnCerrarSesion.BackColor = Color.FromArgb(181, 42, 54);
             btnCerrarSesion.Cursor = Cursors.Hand;
             btnCerrarSesion.FlatAppearance.BorderSize = 0;
             btnCerrarSesion.FlatStyle = FlatStyle.Flat;
@@ -679,7 +658,7 @@
 
         private Panel pnlMenu;
         private PictureBox picLogo;
-        private Button btnDashboard;
+        private Button btnInicio;
         private Button btnCuentas;
         private Button btnTransacciones;
         private Button btnTransferencias;
@@ -689,7 +668,6 @@
         private Button btnDeudas;
         private Button btnPrestamos;
         private Button btnEntidades;
-        private Button btnMonedas;
 
         private Panel pnlContenido;
         private Panel pnlSuperior;
