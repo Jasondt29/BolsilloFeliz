@@ -137,7 +137,7 @@ El script SQL contiene la creación de las tablas, claves primarias, claves for�
 
 El archivo se encuentra disponible en:
 
-[Descargar BolsilloFelizDB.sql](database/BolsilloFelizDB.sql)
+[Descargar script SQL](src/BolsilloFeliz.Infrastructure/Database/schema.sql)
 
 ### Configuración de la Base de Datos
 
