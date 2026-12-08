@@ -7,7 +7,7 @@ BolsilloFeliz es un sistema multiplataforma de gestión de finanzas personales q
 ## Colaboradores
 
 - Winiffer Angelica Hernandez Garcia
-- Jason Daniel Disla Tejana
+- Jason Daniel Disla Tejada
 
 ## Calidad de Código y CI/CD
 
