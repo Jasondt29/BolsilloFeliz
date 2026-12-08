@@ -10,18 +10,20 @@ import com.bolsillofeliz.android.ui.categorias.CategoriasActivity
 import com.bolsillofeliz.android.ui.entidades.EntidadesActivity
 import com.bolsillofeliz.android.ui.transacciones.TransaccionesActivity
 import com.bolsillofeliz.android.ui.transferencias.TransferenciasActivity
+import com.bolsillofeliz.android.ui.presupuestos.PresupuestosActivity
+import com.bolsillofeliz.android.ui.ahorros.MetasAhorroActivity
+import com.bolsillofeliz.android.ui.deudas.DeudasActivity
+import com.bolsillofeliz.android.ui.prestamos.PrestamosActivity
+import com.bolsillofeliz.android.ui.notificaciones.NotificacionesActivity
+import com.bolsillofeliz.android.ui.perfil.PerfilActivity
 
 object Navegacion {
 
     fun irInicio(activity: Activity) {
 
-        if (activity is MainActivity) {
-            return
-        }
+        if (activity is MainActivity) return
 
-        if (!verificarSesion(activity)) {
-            return
-        }
+        if (!verificarSesion(activity)) return
 
         val intent = Intent(
             activity,
@@ -66,14 +68,51 @@ object Navegacion {
         )
     }
 
+    fun irPresupuestos(activity: Activity) {
+
+        abrir(
+            activity,
+            PresupuestosActivity::class.java
+        )
+    }
+
+    fun irAhorros(activity: Activity) {
+
+        abrir(
+            activity,
+            MetasAhorroActivity::class.java
+        )
+    }
+
+    fun irDeudas(activity: Activity) {
+
+        abrir(activity, DeudasActivity::class.java)
+    }
+
+    fun irPrestamos(activity: Activity) {
+
+        abrir(activity, PrestamosActivity::class.java)
+    }
+
+    fun irNotificaciones(activity: Activity) {
+
+        abrir(
+            activity,
+            NotificacionesActivity::class.java
+        )
+    }
+
+    fun irPerfil(activity: Activity) {
+
+        abrir(activity, PerfilActivity::class.java)
+    }
+
     private fun abrir(
         activity: Activity,
         destino: Class<out Activity>
     ) {
 
-        if (!verificarSesion(activity)) {
-            return
-        }
+        if (!verificarSesion(activity)) return
 
         activity.startActivity(
             Intent(activity, destino)

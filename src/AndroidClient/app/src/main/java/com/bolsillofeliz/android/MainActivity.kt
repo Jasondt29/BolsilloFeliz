@@ -191,32 +191,32 @@ class MainActivity : AppCompatActivity() {
 
                     R.id.nav_presupuestos -> {
 
-                        mostrarPendiente("Presupuestos")
+                        Navegacion.irPresupuestos(this)
                     }
 
                     R.id.nav_ahorros -> {
 
-                        mostrarPendiente("Metas de ahorro")
+                        Navegacion.irAhorros(this)
                     }
 
                     R.id.nav_deudas -> {
 
-                        mostrarPendiente("Deudas")
+                        Navegacion.irDeudas(this)
                     }
 
                     R.id.nav_prestamos -> {
 
-                        mostrarPendiente("Préstamos")
+                        Navegacion.irPrestamos(this)
                     }
 
                     R.id.nav_notificaciones -> {
 
-                        mostrarPendiente("Notificaciones")
+                        Navegacion.irNotificaciones(this)
                     }
 
                     R.id.nav_perfil -> {
 
-                        mostrarPendiente("Mi perfil")
+                        Navegacion.irPerfil(this)
                     }
 
                     R.id.nav_cerrar_sesion -> {

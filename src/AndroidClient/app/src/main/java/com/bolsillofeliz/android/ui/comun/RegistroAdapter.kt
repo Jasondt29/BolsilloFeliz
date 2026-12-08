@@ -30,6 +30,47 @@ class RegistroAdapter<T>(
 
             val datos = representar(registro)
 
+            binding.btnEditar.visibility =
+                if (datos.permiteEditar) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
+            binding.btnEliminar.visibility =
+                if (datos.permiteEliminar) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
+            binding.progresoRegistro.visibility =
+                if (datos.progreso != null) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
+            binding.progresoRegistro.progress =
+                datos.progreso?.coerceIn(0, 100) ?: 0
+
+            binding.btnAccion.visibility =
+                if (
+                    datos.textoAccion != null &&
+                    datos.accion != null
+                ) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
+
+            binding.btnAccion.text =
+                datos.textoAccion.orEmpty()
+
+            binding.btnAccion.setOnClickListener {
+                datos.accion?.invoke()
+            }
+
             binding.txtTitulo.text = datos.titulo
             binding.txtSubtitulo.text = datos.subtitulo
             binding.txtValor.text = datos.valor
