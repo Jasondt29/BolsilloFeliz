@@ -145,7 +145,7 @@ El archivo se encuentra disponible en:
 2. Conectarse a una instancia de SQL Server o Azure SQL Database.
 3. Crear una base de datos vacía llamada BolsilloFelizDB.
 4. Conectarse a la base de datos creada.
-5. Abrir y ejecutar el archivo database/BolsilloFelizDB.sql.
+5. Abrir y ejecutar el archivo `src/BolsilloFeliz.Infrastructure/Database/schema.sql`.
 6. Configurar la cadena de conexión en la API.
 
 ## Requisitos Previos
