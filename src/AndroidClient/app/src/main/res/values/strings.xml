@@ -1,0 +1,24 @@
+<resources>
+
+    <string name="app_name">BolsilloFeliz</string>
+
+    <string name="bienvenida">¡Bienvenido!</string>
+    <string name="subtitulo_login">Administra tus finanzas personales</string>
+
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="registrarse">Registrarse</string>
+
+    <string name="nombres">Nombres</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="correo">Correo electrónico</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="confirmar_contrasena">Confirmar contraseña</string>
+
+    <string name="no_tienes_cuenta">¿No tienes una cuenta?</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes una cuenta?</string>
+
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="logo_descripcion">Logo de BolsilloFeliz</string>
+
+</resources>

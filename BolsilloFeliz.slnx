@@ -9,6 +9,7 @@
     <Project Path="src/BolsilloFeliz.Application/BolsilloFeliz.Application.csproj" Id="a98bb037-a806-491c-be89-1b99eea4c102" />
     <Project Path="src/BolsilloFeliz.Domain/BolsilloFeliz.Domain.csproj" />
     <Project Path="src/BolsilloFeliz.Infrastructure/BolsilloFeliz.Infrastructure.csproj" />
+    <Project Path="src/WinFormsClient/WinFormsClient.csproj" />
   </Folder>
   <Project Path="BolsilloFeliz.Tests/BolsilloFeliz.Tests.csproj" Id="c8bac7a2-83ec-4219-89d0-1c3a86025a2e" />
 </Solution>

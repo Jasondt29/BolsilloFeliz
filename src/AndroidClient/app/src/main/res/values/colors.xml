@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="bf_navy">#001C44</color>
+    <color name="bf_green">#15A64D</color>
+    <color name="bf_green_dark">#0E7C39</color>
+    <color name="bf_forest">#14451F</color>
+    <color name="bf_forest_deep">#0B2E13</color>
+    <color name="bf_mint">#ABDCB5</color>
+    <color name="bf_mint_soft">#EAF6EE</color>
+    <color name="bf_pink">#FE9790</color>
+    <color name="bf_gold">#FCB523</color>
+
+    <color name="bf_text">#1F2D3D</color>
+    <color name="bf_text_secondary">#65736B</color>
+    <color name="bf_border">#CFE3D5</color>
+    <color name="bf_error">#C62828</color>
+
+</resources>
